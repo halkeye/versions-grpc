@@ -18,6 +18,7 @@ import (
 	"connectrpc.com/grpcreflect/v2"
 	"connectrpc.com/otelconnect"
 	"connectrpc.com/validate"
+	"connectrpc.com/vanguard"
 )
 
 type GreetServer struct{}
@@ -32,25 +33,24 @@ func (s *GreetServer) Greet(_ context.Context, req *greetv1.GreetRequest) (*gree
 func (s *GreetServer) Version(_ context.Context, _ *greetv1.VersionRequest) (*greetv1.VersionResponse, error) {
 	info, ok := debug.ReadBuildInfo()
 	if !ok {
-		return nil, fmt.Errorf("an error happened")
+		return nil, connect.Errorf(connect.CodeInternal, "an error happened")
 	}
-
-	var Commit = func() string {
-		for _, setting := range info.Settings {
-			slog.Info("setting", "key", setting.Key, "value", setting.Value)
-			if setting.Key == "vcs.revision" {
-				return setting.Value
-			}
-		}
-
-		return ""
-	}()
 
 	res := &greetv1.VersionResponse{
 		GoVersion: info.GoVersion,
 		Path:      info.Path,
-		Commit:    Commit,
 	}
+
+	for _, setting := range info.Settings {
+		if setting.Key == "vcs.revision" {
+			res.Commit = setting.Value
+		}
+		if setting.Key == "vcs.time" {
+			res.BuildTime = setting.Value
+		}
+	}
+
+	// return res, connect.Errorf(connect.CodeInternal, "an error happened").WithCause(fmt.Errorf("my err"))
 	return res, nil
 }
 
@@ -76,8 +76,18 @@ func main() {
 	greeter := &GreetServer{}
 	greetv1connect.RegisterGreetServiceHandler(server, greeter)
 
+	slog.Info("listening", "port", 8080)
+
 	mux := http.NewServeMux()
-	connecthttp.Mount(mux, server)
+	connecthttp.Mount(mux, server) // Connect, gRPC, gRPC-Web
+
+	submux := http.NewServeMux()
+	if err := vanguard.Mount(submux, server); err != nil { // google.api.http
+		log.Fatal(err)
+	}
+	mux.Handle("/api/", http.StripPrefix("/api", submux))
+
+	// log.Fatal(http.ListenAndServe(":8080", mux))
 
 	p := new(http.Protocols)
 	p.SetHTTP1(true)
@@ -88,8 +98,5 @@ func main() {
 		Handler:   mux,
 		Protocols: p,
 	}
-	slog.Info("listening", "port", 8080)
-	if err := s.ListenAndServe(); err != nil {
-		panic(err)
-	}
+	log.Fatal(s.ListenAndServe())
 }

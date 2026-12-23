@@ -3,6 +3,7 @@ syntax = "proto3";
 package greet.v1;
 
 import "buf/validate/validate.proto";
+import "google/api/annotations.proto";
 
 message GreetRequest {
   string name = 1 [(buf.validate.field).string = {
@@ -22,9 +23,16 @@ message VersionResponse {
   string go_version = 1;
   string path = 2;
   string commit = 3;
+  string build_time = 4;
 }
 
 service GreetService {
-  rpc Greet(GreetRequest) returns (GreetResponse) {}
-  rpc Version(VersionRequest) returns (VersionResponse) {}
+  rpc Greet(GreetRequest) returns (GreetResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  rpc Version(VersionRequest) returns (VersionResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (google.api.http) = { get: "/version" };
+  }
 }

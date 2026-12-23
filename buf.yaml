@@ -2,6 +2,7 @@
 version: v2
 deps:
   - buf.build/bufbuild/protovalidate
+  - buf.build/googleapis/googleapis:8ac61b9e502343289c8c42b17aa5b245
 lint:
   use:
     - STANDARD

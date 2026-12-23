@@ -33,16 +33,18 @@ const (
 var (
 	greetServiceGreetSpec = sync.OnceValue(func() connect.Spec {
 		return connect.Spec{
-			StreamType: connect.StreamTypeUnary,
-			Schema:     v1.File_greet_v1_greet_proto.Services().ByName("GreetService").Methods().ByName("Greet"),
-			Procedure:  GreetServiceGreetProcedure,
+			StreamType:       connect.StreamTypeUnary,
+			Schema:           v1.File_greet_v1_greet_proto.Services().ByName("GreetService").Methods().ByName("Greet"),
+			Procedure:        GreetServiceGreetProcedure,
+			IdempotencyLevel: connect.IdempotencyNoSideEffects,
 		}
 	})
 	greetServiceVersionSpec = sync.OnceValue(func() connect.Spec {
 		return connect.Spec{
-			StreamType: connect.StreamTypeUnary,
-			Schema:     v1.File_greet_v1_greet_proto.Services().ByName("GreetService").Methods().ByName("Version"),
-			Procedure:  GreetServiceVersionProcedure,
+			StreamType:       connect.StreamTypeUnary,
+			Schema:           v1.File_greet_v1_greet_proto.Services().ByName("GreetService").Methods().ByName("Version"),
+			Procedure:        GreetServiceVersionProcedure,
+			IdempotencyLevel: connect.IdempotencyNoSideEffects,
 		}
 	})
 )

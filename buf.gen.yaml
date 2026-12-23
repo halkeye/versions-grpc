@@ -6,6 +6,9 @@ plugins:
   - local: [go, tool, protoc-gen-connect-go]
     out: gen
     opt: paths=source_relative
+  - local: [go, tool, protoc-gen-go-grpc]
+    out: internal/gen
+    opt: paths=source_relative
   - local: [go, tool, protoc-gen-connect-openapi]
     out: gen
 managed:
@@ -16,3 +19,5 @@ managed:
   disable:
     - file_option: go_package
       module: buf.build/bufbuild/protovalidate
+    - file_option: go_package
+      module: buf.build/googleapis/googleapis

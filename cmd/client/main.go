@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"log"
 	"net/http"
 
@@ -25,13 +26,16 @@ func main() {
 			otelClient,
 		),
 	)
-	res, err := client.Greet(
+	res, err := client.Version(
 		context.Background(),
-		&greetv1.GreetRequest{Name: "Jane"},
+		&greetv1.VersionRequest{},
 	)
 	if err != nil {
-		log.Println(err)
-		return
+		log.Println(connect.CodeOf(err))
+		if connectErr := new(connect.Error); errors.As(err, &connectErr) {
+			log.Println(connectErr.Message())
+			log.Println(connectErr.Details())
+		}
 	}
-	log.Println(res.Greeting)
+	log.Println(res)
 }
