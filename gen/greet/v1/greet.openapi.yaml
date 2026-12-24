@@ -61,6 +61,25 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/greet.v1.VersionResponse'
+  /versions:
+    get:
+      tags:
+        - greet.v1.GreetService
+      summary: Versions
+      operationId: greet.v1.GreetService.Versions
+      responses:
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/google.rpc.Status'
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/greet.v1.VersionsResponse'
 components:
   schemas:
     connect-protocol-version:
@@ -191,6 +210,21 @@ components:
           type: string
           title: build_time
       title: VersionResponse
+      additionalProperties: false
+    greet.v1.VersionsRequest:
+      type: object
+      title: VersionsRequest
+      additionalProperties: false
+    greet.v1.VersionsResponse:
+      type: object
+      properties:
+        server:
+          type: string
+          title: server
+        version:
+          title: version
+          $ref: '#/components/schemas/greet.v1.VersionResponse'
+      title: VersionsResponse
       additionalProperties: false
 security: []
 tags:

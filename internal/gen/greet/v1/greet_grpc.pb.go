@@ -19,8 +19,9 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	GreetService_Greet_FullMethodName   = "/greet.v1.GreetService/Greet"
-	GreetService_Version_FullMethodName = "/greet.v1.GreetService/Version"
+	GreetService_Greet_FullMethodName    = "/greet.v1.GreetService/Greet"
+	GreetService_Version_FullMethodName  = "/greet.v1.GreetService/Version"
+	GreetService_Versions_FullMethodName = "/greet.v1.GreetService/Versions"
 )
 
 // GreetServiceClient is the client API for GreetService service.
@@ -29,6 +30,7 @@ const (
 type GreetServiceClient interface {
 	Greet(ctx context.Context, in *GreetRequest, opts ...grpc.CallOption) (*GreetResponse, error)
 	Version(ctx context.Context, in *VersionRequest, opts ...grpc.CallOption) (*VersionResponse, error)
+	Versions(ctx context.Context, in *VersionsRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[VersionsResponse], error)
 }
 
 type greetServiceClient struct {
@@ -59,12 +61,32 @@ func (c *greetServiceClient) Version(ctx context.Context, in *VersionRequest, op
 	return out, nil
 }
 
+func (c *greetServiceClient) Versions(ctx context.Context, in *VersionsRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[VersionsResponse], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &GreetService_ServiceDesc.Streams[0], GreetService_Versions_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[VersionsRequest, VersionsResponse]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type GreetService_VersionsClient = grpc.ServerStreamingClient[VersionsResponse]
+
 // GreetServiceServer is the server API for GreetService service.
 // All implementations must embed UnimplementedGreetServiceServer
 // for forward compatibility.
 type GreetServiceServer interface {
 	Greet(context.Context, *GreetRequest) (*GreetResponse, error)
 	Version(context.Context, *VersionRequest) (*VersionResponse, error)
+	Versions(*VersionsRequest, grpc.ServerStreamingServer[VersionsResponse]) error
 	mustEmbedUnimplementedGreetServiceServer()
 }
 
@@ -80,6 +102,9 @@ func (UnimplementedGreetServiceServer) Greet(context.Context, *GreetRequest) (*G
 }
 func (UnimplementedGreetServiceServer) Version(context.Context, *VersionRequest) (*VersionResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Version not implemented")
+}
+func (UnimplementedGreetServiceServer) Versions(*VersionsRequest, grpc.ServerStreamingServer[VersionsResponse]) error {
+	return status.Error(codes.Unimplemented, "method Versions not implemented")
 }
 func (UnimplementedGreetServiceServer) mustEmbedUnimplementedGreetServiceServer() {}
 func (UnimplementedGreetServiceServer) testEmbeddedByValue()                      {}
@@ -138,6 +163,17 @@ func _GreetService_Version_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
+func _GreetService_Versions_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(VersionsRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(GreetServiceServer).Versions(m, &grpc.GenericServerStream[VersionsRequest, VersionsResponse]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type GreetService_VersionsServer = grpc.ServerStreamingServer[VersionsResponse]
+
 // GreetService_ServiceDesc is the grpc.ServiceDesc for GreetService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -154,6 +190,12 @@ var GreetService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _GreetService_Version_Handler,
 		},
 	},
-	Streams:  []grpc.StreamDesc{},
+	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "Versions",
+			Handler:       _GreetService_Versions_Handler,
+			ServerStreams: true,
+		},
+	},
 	Metadata: "greet/v1/greet.proto",
 }

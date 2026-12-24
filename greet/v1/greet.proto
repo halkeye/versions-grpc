@@ -16,14 +16,20 @@ message GreetResponse {
   string greeting = 1;
 }
 
-message VersionRequest {
-}
+message VersionRequest {}
 
 message VersionResponse {
   string go_version = 1;
   string path = 2;
   string commit = 3;
   string build_time = 4;
+}
+
+message VersionsRequest {}
+
+message VersionsResponse {
+  string server = 1;
+  VersionResponse version = 2;
 }
 
 service GreetService {
@@ -33,6 +39,11 @@ service GreetService {
 
   rpc Version(VersionRequest) returns (VersionResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
-    option (google.api.http) = { get: "/version" };
+    option (google.api.http) = {get: "/version"};
+  }
+
+  rpc Versions(VersionsRequest) returns (stream VersionsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (google.api.http) = {get: "/versions"};
   }
 }

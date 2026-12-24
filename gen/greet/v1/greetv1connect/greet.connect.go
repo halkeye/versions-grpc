@@ -28,6 +28,8 @@ const (
 	GreetServiceGreetProcedure = "/greet.v1.GreetService/Greet"
 	// GreetServiceVersionProcedure is the procedure name of the GreetService's Version RPC.
 	GreetServiceVersionProcedure = "/greet.v1.GreetService/Version"
+	// GreetServiceVersionsProcedure is the procedure name of the GreetService's Versions RPC.
+	GreetServiceVersionsProcedure = "/greet.v1.GreetService/Versions"
 )
 
 var (
@@ -47,12 +49,21 @@ var (
 			IdempotencyLevel: connect.IdempotencyNoSideEffects,
 		}
 	})
+	greetServiceVersionsSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType:       connect.StreamTypeServer,
+			Schema:           v1.File_greet_v1_greet_proto.Services().ByName("GreetService").Methods().ByName("Versions"),
+			Procedure:        GreetServiceVersionsProcedure,
+			IdempotencyLevel: connect.IdempotencyNoSideEffects,
+		}
+	})
 )
 
 // GreetServiceClient is a client for the greet.v1.GreetService service.
 type GreetServiceClient interface {
 	Greet(context.Context, *v1.GreetRequest) (*v1.GreetResponse, error)
 	Version(context.Context, *v1.VersionRequest) (*v1.VersionResponse, error)
+	Versions(context.Context, *v1.VersionsRequest) (GreetServiceVersionsClientStream, error)
 }
 
 // NewGreetServiceClient constructs a client for the greet.v1.GreetService service. Multiple service
@@ -61,10 +72,31 @@ func NewGreetServiceClient(client *connect.Client) GreetServiceClient {
 	return &greetServiceClient{client: client}
 }
 
+// GreetServiceVersionsClientStream is the client stream for the GreetService's Versions RPC.
+type GreetServiceVersionsClientStream struct {
+	stream connect.ClientStream
+}
+
+// Receive returns the next response message from the server.
+func (s GreetServiceVersionsClientStream) Receive() (*v1.VersionsResponse, error) {
+	var res v1.VersionsResponse
+	if err := s.stream.Receive(&res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+// Close releases the stream's resources. It is idempotent and is typically deferred to clean up a
+// stream abandoned before io.EOF.
+func (s GreetServiceVersionsClientStream) Close() error {
+	return s.stream.Close()
+}
+
 // GreetServiceHandler is an implementation of the greet.v1.GreetService service.
 type GreetServiceHandler interface {
 	Greet(context.Context, *v1.GreetRequest) (*v1.GreetResponse, error)
 	Version(context.Context, *v1.VersionRequest) (*v1.VersionResponse, error)
+	Versions(context.Context, *v1.VersionsRequest, GreetServiceVersionsServerStream) error
 }
 
 // RegisterGreetServiceHandler registers svc as the greet.v1.GreetService implementation on server.
@@ -73,7 +105,23 @@ func RegisterGreetServiceHandler(server *connect.Server, svc GreetServiceHandler
 	server.Register(
 		connect.Method{Spec: greetServiceGreetSpec(), Handler: adapter.greet},
 		connect.Method{Spec: greetServiceVersionSpec(), Handler: adapter.version},
+		connect.Method{Spec: greetServiceVersionsSpec(), Handler: adapter.versions},
 	)
+}
+
+// GreetServiceVersionsServerStream is the server stream for the GreetService's Versions RPC.
+type GreetServiceVersionsServerStream struct {
+	stream connect.ServerStream
+}
+
+// SendHeaders flushes the response headers without a message. The first Send does this implicitly.
+func (s GreetServiceVersionsServerStream) SendHeaders() error {
+	return s.stream.SendHeaders()
+}
+
+// Send sends a response message to the client.
+func (s GreetServiceVersionsServerStream) Send(res *v1.VersionsResponse) error {
+	return s.stream.Send(res)
 }
 
 // UnimplementedGreetServiceHandler returns CodeUnimplemented from all methods.
@@ -85,6 +133,10 @@ func (UnimplementedGreetServiceHandler) Greet(context.Context, *v1.GreetRequest)
 
 func (UnimplementedGreetServiceHandler) Version(context.Context, *v1.VersionRequest) (*v1.VersionResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "greet.v1.GreetService.Version is not implemented")
+}
+
+func (UnimplementedGreetServiceHandler) Versions(context.Context, *v1.VersionsRequest, GreetServiceVersionsServerStream) error {
+	return connect.NewError(connect.CodeUnimplemented, "greet.v1.GreetService.Versions is not implemented")
 }
 
 type greetServiceClient struct {
@@ -105,6 +157,14 @@ func (c *greetServiceClient) Version(ctx context.Context, req *v1.VersionRequest
 		return nil, err
 	}
 	return &res, nil
+}
+
+func (c *greetServiceClient) Versions(ctx context.Context, req *v1.VersionsRequest) (GreetServiceVersionsClientStream, error) {
+	stream, err := c.client.CallServerStream(ctx, greetServiceVersionsSpec(), req)
+	if err != nil {
+		return GreetServiceVersionsClientStream{}, err
+	}
+	return GreetServiceVersionsClientStream{stream: stream}, nil
 }
 
 type greetServiceHandler struct{ svc GreetServiceHandler }
@@ -131,4 +191,12 @@ func (h greetServiceHandler) version(ctx context.Context, _ connect.Spec, stream
 		return err
 	}
 	return stream.Send(res)
+}
+
+func (h greetServiceHandler) versions(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.VersionsRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	return h.svc.Versions(ctx, &req, GreetServiceVersionsServerStream{stream: stream})
 }

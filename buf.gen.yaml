@@ -11,6 +11,14 @@ plugins:
     opt: paths=source_relative
   - local: [go, tool, protoc-gen-connect-openapi]
     out: gen
+  # This will invoke protoc-gen-es and write output to src/gen
+  - local: [npx, protoc-gen-es]
+    out: frontend/src/gen
+    # Also generate any imported dependencies
+    include_imports: true
+    # You will need to adapt these plugin options to your environment:
+    # https://protobufes.com/reference/environments/
+    opt: target=ts
 managed:
   enabled: true
   override:
