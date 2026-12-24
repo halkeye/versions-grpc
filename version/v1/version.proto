@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package version.v1;
+
+message VersionRequest {}
+
+message VersionResponse {
+  string commit = 3;
+  string build_time = 4;
+}
+
+service VersionService {
+  rpc Version(VersionRequest) returns (VersionResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+}

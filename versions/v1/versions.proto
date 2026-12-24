@@ -3,17 +3,7 @@ syntax = "proto3";
 package versions.v1;
 
 import "buf/validate/validate.proto";
-import "google/api/annotations.proto";
 import "google/protobuf/timestamp.proto";
-
-message VersionRequest {}
-
-message VersionResponse {
-  string go_version = 1;
-  string path = 2;
-  string commit = 3;
-  string build_time = 4;
-}
 
 message VersionsRequest {
   string app_name = 1 [
@@ -33,13 +23,7 @@ message VersionsResponse {
 }
 
 service VersionsService {
-  rpc Version(VersionRequest) returns (VersionResponse) {
-    option idempotency_level = NO_SIDE_EFFECTS;
-    option (google.api.http) = {get: "/version"};
-  }
-
   rpc Versions(VersionsRequest) returns (stream VersionsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
-    option (google.api.http) = {get: "/versions"};
   }
 }

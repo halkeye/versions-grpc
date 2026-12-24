@@ -19,7 +19,6 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	VersionsService_Version_FullMethodName  = "/versions.v1.VersionsService/Version"
 	VersionsService_Versions_FullMethodName = "/versions.v1.VersionsService/Versions"
 )
 
@@ -27,7 +26,6 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type VersionsServiceClient interface {
-	Version(ctx context.Context, in *VersionRequest, opts ...grpc.CallOption) (*VersionResponse, error)
 	Versions(ctx context.Context, in *VersionsRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[VersionsResponse], error)
 }
 
@@ -37,16 +35,6 @@ type versionsServiceClient struct {
 
 func NewVersionsServiceClient(cc grpc.ClientConnInterface) VersionsServiceClient {
 	return &versionsServiceClient{cc}
-}
-
-func (c *versionsServiceClient) Version(ctx context.Context, in *VersionRequest, opts ...grpc.CallOption) (*VersionResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(VersionResponse)
-	err := c.cc.Invoke(ctx, VersionsService_Version_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
 }
 
 func (c *versionsServiceClient) Versions(ctx context.Context, in *VersionsRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[VersionsResponse], error) {
@@ -72,7 +60,6 @@ type VersionsService_VersionsClient = grpc.ServerStreamingClient[VersionsRespons
 // All implementations must embed UnimplementedVersionsServiceServer
 // for forward compatibility.
 type VersionsServiceServer interface {
-	Version(context.Context, *VersionRequest) (*VersionResponse, error)
 	Versions(*VersionsRequest, grpc.ServerStreamingServer[VersionsResponse]) error
 	mustEmbedUnimplementedVersionsServiceServer()
 }
@@ -84,9 +71,6 @@ type VersionsServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedVersionsServiceServer struct{}
 
-func (UnimplementedVersionsServiceServer) Version(context.Context, *VersionRequest) (*VersionResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method Version not implemented")
-}
 func (UnimplementedVersionsServiceServer) Versions(*VersionsRequest, grpc.ServerStreamingServer[VersionsResponse]) error {
 	return status.Error(codes.Unimplemented, "method Versions not implemented")
 }
@@ -111,24 +95,6 @@ func RegisterVersionsServiceServer(s grpc.ServiceRegistrar, srv VersionsServiceS
 	s.RegisterService(&VersionsService_ServiceDesc, srv)
 }
 
-func _VersionsService_Version_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(VersionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(VersionsServiceServer).Version(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: VersionsService_Version_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(VersionsServiceServer).Version(ctx, req.(*VersionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _VersionsService_Versions_Handler(srv interface{}, stream grpc.ServerStream) error {
 	m := new(VersionsRequest)
 	if err := stream.RecvMsg(m); err != nil {
@@ -146,12 +112,7 @@ type VersionsService_VersionsServer = grpc.ServerStreamingServer[VersionsRespons
 var VersionsService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "versions.v1.VersionsService",
 	HandlerType: (*VersionsServiceServer)(nil),
-	Methods: []grpc.MethodDesc{
-		{
-			MethodName: "Version",
-			Handler:    _VersionsService_Version_Handler,
-		},
-	},
+	Methods:     []grpc.MethodDesc{},
 	Streams: []grpc.StreamDesc{
 		{
 			StreamName:    "Versions",

@@ -5,7 +5,6 @@
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../buf/validate/validate_pb";
-import { file_google_api_annotations } from "../../google/api/annotations_pb";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
@@ -14,52 +13,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file versions/v1/versions.proto.
  */
 export const file_versions_v1_versions: GenFile = /*@__PURE__*/
-  fileDesc("Chp2ZXJzaW9ucy92MS92ZXJzaW9ucy5wcm90bxILdmVyc2lvbnMudjEiEAoOVmVyc2lvblJlcXVlc3QiVwoPVmVyc2lvblJlc3BvbnNlEhIKCmdvX3ZlcnNpb24YASABKAkSDAoEcGF0aBgCIAEoCRIOCgZjb21taXQYAyABKAkSEgoKYnVpbGRfdGltZRgEIAEoCSIxCg9WZXJzaW9uc1JlcXVlc3QSHgoIYXBwX25hbWUYASABKAlCDLpICcgBAXIEEAEYMiJ2ChBWZXJzaW9uc1Jlc3BvbnNlEhAKCGhvc3RuYW1lGAEgASgJEhAKCGFwcF9uYW1lGAIgASgJEg4KBmNvbW1pdBgDIAEoCRIuCgpidWlsZF90aW1lGAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcDLNAQoPVmVyc2lvbnNTZXJ2aWNlElkKB1ZlcnNpb24SGy52ZXJzaW9ucy52MS5WZXJzaW9uUmVxdWVzdBocLnZlcnNpb25zLnYxLlZlcnNpb25SZXNwb25zZSITkAIBgtPkkwIKEggvdmVyc2lvbhJfCghWZXJzaW9ucxIcLnZlcnNpb25zLnYxLlZlcnNpb25zUmVxdWVzdBodLnZlcnNpb25zLnYxLlZlcnNpb25zUmVzcG9uc2UiFJACAYLT5JMCCxIJL3ZlcnNpb25zMAFCkQEKD2NvbS52ZXJzaW9ucy52MUINVmVyc2lvbnNQcm90b1ABWiJleGFtcGxlL2dlbi92ZXJzaW9ucy92MTt2ZXJzaW9uc3YxogIDVlhYqgILVmVyc2lvbnMuVjHKAgtWZXJzaW9uc1xWMeICF1ZlcnNpb25zXFYxXEdQQk1ldGFkYXRh6gIMVmVyc2lvbnM6OlYxYgZwcm90bzM", [file_buf_validate_validate, file_google_api_annotations, file_google_protobuf_timestamp]);
-
-/**
- * @generated from message versions.v1.VersionRequest
- */
-export type VersionRequest = Message<"versions.v1.VersionRequest"> & {
-};
-
-/**
- * Describes the message versions.v1.VersionRequest.
- * Use `create(VersionRequestSchema)` to create a new message.
- */
-export const VersionRequestSchema: GenMessage<VersionRequest> = /*@__PURE__*/
-  messageDesc(file_versions_v1_versions, 0);
-
-/**
- * @generated from message versions.v1.VersionResponse
- */
-export type VersionResponse = Message<"versions.v1.VersionResponse"> & {
-  /**
-   * @generated from field: string go_version = 1;
-   */
-  goVersion: string;
-
-  /**
-   * @generated from field: string path = 2;
-   */
-  path: string;
-
-  /**
-   * @generated from field: string commit = 3;
-   */
-  commit: string;
-
-  /**
-   * @generated from field: string build_time = 4;
-   */
-  buildTime: string;
-};
-
-/**
- * Describes the message versions.v1.VersionResponse.
- * Use `create(VersionResponseSchema)` to create a new message.
- */
-export const VersionResponseSchema: GenMessage<VersionResponse> = /*@__PURE__*/
-  messageDesc(file_versions_v1_versions, 1);
+  fileDesc("Chp2ZXJzaW9ucy92MS92ZXJzaW9ucy5wcm90bxILdmVyc2lvbnMudjEiMQoPVmVyc2lvbnNSZXF1ZXN0Eh4KCGFwcF9uYW1lGAEgASgJQgy6SAnIAQFyBBABGDIidgoQVmVyc2lvbnNSZXNwb25zZRIQCghob3N0bmFtZRgBIAEoCRIQCghhcHBfbmFtZRgCIAEoCRIOCgZjb21taXQYAyABKAkSLgoKYnVpbGRfdGltZRgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAyYQoPVmVyc2lvbnNTZXJ2aWNlEk4KCFZlcnNpb25zEhwudmVyc2lvbnMudjEuVmVyc2lvbnNSZXF1ZXN0Gh0udmVyc2lvbnMudjEuVmVyc2lvbnNSZXNwb25zZSIDkAIBMAFCkQEKD2NvbS52ZXJzaW9ucy52MUINVmVyc2lvbnNQcm90b1ABWiJleGFtcGxlL2dlbi92ZXJzaW9ucy92MTt2ZXJzaW9uc3YxogIDVlhYqgILVmVyc2lvbnMuVjHKAgtWZXJzaW9uc1xWMeICF1ZlcnNpb25zXFYxXEdQQk1ldGFkYXRh6gIMVmVyc2lvbnM6OlYxYgZwcm90bzM", [file_buf_validate_validate, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message versions.v1.VersionsRequest
@@ -76,7 +30,7 @@ export type VersionsRequest = Message<"versions.v1.VersionsRequest"> & {
  * Use `create(VersionsRequestSchema)` to create a new message.
  */
 export const VersionsRequestSchema: GenMessage<VersionsRequest> = /*@__PURE__*/
-  messageDesc(file_versions_v1_versions, 2);
+  messageDesc(file_versions_v1_versions, 0);
 
 /**
  * @generated from message versions.v1.VersionsResponse
@@ -108,20 +62,12 @@ export type VersionsResponse = Message<"versions.v1.VersionsResponse"> & {
  * Use `create(VersionsResponseSchema)` to create a new message.
  */
 export const VersionsResponseSchema: GenMessage<VersionsResponse> = /*@__PURE__*/
-  messageDesc(file_versions_v1_versions, 3);
+  messageDesc(file_versions_v1_versions, 1);
 
 /**
  * @generated from service versions.v1.VersionsService
  */
 export const VersionsService: GenService<{
-  /**
-   * @generated from rpc versions.v1.VersionsService.Version
-   */
-  version: {
-    methodKind: "unary";
-    input: typeof VersionRequestSchema;
-    output: typeof VersionResponseSchema;
-  },
   /**
    * @generated from rpc versions.v1.VersionsService.Versions
    */

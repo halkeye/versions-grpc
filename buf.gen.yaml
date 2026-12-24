@@ -1,3 +1,4 @@
+---
 version: v2
 plugins:
   - local: [go, tool, protoc-gen-go]

@@ -3,64 +3,75 @@ info:
   title: versions.v1
   description: API documentation for versions.v1
   version: 1.0.0
-paths:
-  /version:
-    get:
-      tags:
-        - versions.v1.VersionsService
-      summary: Version
-      operationId: versions.v1.VersionsService.Version
-      responses:
-        default:
-          description: An unexpected error response.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/google.rpc.Status'
-        "200":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/versions.v1.VersionResponse'
-  /versions:
-    get:
-      tags:
-        - versions.v1.VersionsService
-      summary: Versions
-      operationId: versions.v1.VersionsService.Versions
-      parameters:
-        - name: appName
-          in: query
-          required: true
-          schema:
-            type: string
-            title: app_name
-            maxLength: 50
-            minLength: 1
-      responses:
-        default:
-          description: An unexpected error response.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/google.rpc.Status'
-        "200":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/versions.v1.VersionsResponse'
+paths: {}
 components:
   schemas:
-    google.protobuf.Any:
+    connect-protocol-version:
+      type: number
+      examples:
+        - 1
+      title: Connect-Protocol-Version
+      description: Define the version of the Connect protocol
+      const: 1
+    connect-timeout-header:
+      type: number
+      examples:
+        - 1000
+      title: Connect-Timeout-Ms
+      description: Define the timeout, in ms
+    connect.error:
       type: object
       properties:
-        '@type':
+        code:
           type: string
-          description: A URL/resource name that uniquely identifies the type of the serialized message.
+          examples:
+            - not_found
+          enum:
+            - canceled
+            - unknown
+            - invalid_argument
+            - deadline_exceeded
+            - not_found
+            - already_exists
+            - permission_denied
+            - resource_exhausted
+            - failed_precondition
+            - aborted
+            - out_of_range
+            - unimplemented
+            - internal
+            - unavailable
+            - data_loss
+            - unauthenticated
+          description: The status code, which should be an enum value of [google.rpc.Code][google.rpc.Code].
+        message:
+          type: string
+          description: A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the [google.rpc.Status.details][google.rpc.Status.details] field, or localized by the client.
+        details:
+          type: array
+          items:
+            $ref: '#/components/schemas/connect.error_details.Any'
+          description: A list of messages that carry the error details. There is no limit on the number of messages.
+      title: Connect Error
       additionalProperties: true
-      description: Contains an arbitrary serialized message along with a @type that describes the type of the serialized message.
+      description: 'Error type returned by Connect: https://connectrpc.com/docs/go/errors/#http-representation'
+    connect.error_details.Any:
+      type: object
+      properties:
+        type:
+          type: string
+          description: 'A URL that acts as a globally unique identifier for the type of the serialized message. For example: `type.googleapis.com/google.rpc.ErrorInfo`.'
+        value:
+          type: string
+          format: byte
+          description: The Protobuf message, serialized as bytes and base64-encoded. The specific message type is identified by the `type` field.
+        debug:
+          type: object
+          title: Debug
+          additionalProperties: true
+          description: Deserialized error detail payload. The 'type' field indicates the schema. This field is for easier debugging and should not be relied upon for application logic.
+      additionalProperties: true
+      description: Contains an arbitrary serialized message along with a @type that describes the type of the serialized message, with an additional debug field for ConnectRPC error details.
     google.protobuf.Timestamp:
       type: string
       examples:
@@ -68,43 +79,6 @@ components:
         - "2024-12-25T12:00:00Z"
       format: date-time
       description: A point in time in RFC 3339 format, with up to nanosecond precision. Output uses UTC (`Z`); input may use an offset from UTC.
-    google.rpc.Status:
-      type: object
-      properties:
-        code:
-          type: integer
-          format: int32
-          description: The status code, which should be an enum value of google.rpc.Code.
-        message:
-          type: string
-          description: A developer-facing error message.
-        details:
-          type: array
-          items:
-            $ref: '#/components/schemas/google.protobuf.Any'
-          description: A list of messages that carry the error details.
-      description: The Status type defines a logical error model suitable for gRPC and REST APIs.
-    versions.v1.VersionRequest:
-      type: object
-      title: VersionRequest
-      additionalProperties: false
-    versions.v1.VersionResponse:
-      type: object
-      properties:
-        goVersion:
-          type: string
-          title: go_version
-        path:
-          type: string
-          title: path
-        commit:
-          type: string
-          title: commit
-        buildTime:
-          type: string
-          title: build_time
-      title: VersionResponse
-      additionalProperties: false
     versions.v1.VersionsRequest:
       type: object
       properties:
