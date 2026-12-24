@@ -4,6 +4,7 @@ package greet.v1;
 
 import "buf/validate/validate.proto";
 import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
 
 message GreetRequest {
   string name = 1 [(buf.validate.field).string = {
@@ -28,8 +29,10 @@ message VersionResponse {
 message VersionsRequest {}
 
 message VersionsResponse {
-  string server = 1;
-  VersionResponse version = 2;
+  string hostname = 1;
+  string app_name = 2;
+  string commit = 3;
+  google.protobuf.Timestamp build_time = 4;
 }
 
 service GreetService {

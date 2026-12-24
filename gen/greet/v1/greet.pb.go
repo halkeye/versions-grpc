@@ -11,6 +11,7 @@ import (
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -253,8 +254,10 @@ func (*VersionsRequest) Descriptor() ([]byte, []int) {
 
 type VersionsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Server        string                 `protobuf:"bytes,1,opt,name=server,proto3" json:"server,omitempty"`
-	Version       *VersionResponse       `protobuf:"bytes,2,opt,name=version,proto3" json:"version,omitempty"`
+	Hostname      string                 `protobuf:"bytes,1,opt,name=hostname,proto3" json:"hostname,omitempty"`
+	AppName       string                 `protobuf:"bytes,2,opt,name=app_name,json=appName,proto3" json:"app_name,omitempty"`
+	Commit        string                 `protobuf:"bytes,3,opt,name=commit,proto3" json:"commit,omitempty"`
+	BuildTime     *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=build_time,json=buildTime,proto3" json:"build_time,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -289,16 +292,30 @@ func (*VersionsResponse) Descriptor() ([]byte, []int) {
 	return file_greet_v1_greet_proto_rawDescGZIP(), []int{5}
 }
 
-func (x *VersionsResponse) GetServer() string {
+func (x *VersionsResponse) GetHostname() string {
 	if x != nil {
-		return x.Server
+		return x.Hostname
 	}
 	return ""
 }
 
-func (x *VersionsResponse) GetVersion() *VersionResponse {
+func (x *VersionsResponse) GetAppName() string {
 	if x != nil {
-		return x.Version
+		return x.AppName
+	}
+	return ""
+}
+
+func (x *VersionsResponse) GetCommit() string {
+	if x != nil {
+		return x.Commit
+	}
+	return ""
+}
+
+func (x *VersionsResponse) GetBuildTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.BuildTime
 	}
 	return nil
 }
@@ -307,7 +324,7 @@ var File_greet_v1_greet_proto protoreflect.FileDescriptor
 
 const file_greet_v1_greet_proto_rawDesc = "" +
 	"\n" +
-	"\x14greet/v1/greet.proto\x12\bgreet.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/api/annotations.proto\"-\n" +
+	"\x14greet/v1/greet.proto\x12\bgreet.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"-\n" +
 	"\fGreetRequest\x12\x1d\n" +
 	"\x04name\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x182R\x04name\"+\n" +
 	"\rGreetResponse\x12\x1a\n" +
@@ -320,10 +337,13 @@ const file_greet_v1_greet_proto_rawDesc = "" +
 	"\x06commit\x18\x03 \x01(\tR\x06commit\x12\x1d\n" +
 	"\n" +
 	"build_time\x18\x04 \x01(\tR\tbuildTime\"\x11\n" +
-	"\x0fVersionsRequest\"_\n" +
-	"\x10VersionsResponse\x12\x16\n" +
-	"\x06server\x18\x01 \x01(\tR\x06server\x123\n" +
-	"\aversion\x18\x02 \x01(\v2\x19.greet.v1.VersionResponseR\aversion2\xfd\x01\n" +
+	"\x0fVersionsRequest\"\x9c\x01\n" +
+	"\x10VersionsResponse\x12\x1a\n" +
+	"\bhostname\x18\x01 \x01(\tR\bhostname\x12\x19\n" +
+	"\bapp_name\x18\x02 \x01(\tR\aappName\x12\x16\n" +
+	"\x06commit\x18\x03 \x01(\tR\x06commit\x129\n" +
+	"\n" +
+	"build_time\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tbuildTime2\xfd\x01\n" +
 	"\fGreetService\x12=\n" +
 	"\x05Greet\x12\x16.greet.v1.GreetRequest\x1a\x17.greet.v1.GreetResponse\"\x03\x90\x02\x01\x12S\n" +
 	"\aVersion\x12\x18.greet.v1.VersionRequest\x1a\x19.greet.v1.VersionResponse\"\x13\x82\xd3\xe4\x93\x02\n" +
@@ -346,15 +366,16 @@ func file_greet_v1_greet_proto_rawDescGZIP() []byte {
 
 var file_greet_v1_greet_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_greet_v1_greet_proto_goTypes = []any{
-	(*GreetRequest)(nil),     // 0: greet.v1.GreetRequest
-	(*GreetResponse)(nil),    // 1: greet.v1.GreetResponse
-	(*VersionRequest)(nil),   // 2: greet.v1.VersionRequest
-	(*VersionResponse)(nil),  // 3: greet.v1.VersionResponse
-	(*VersionsRequest)(nil),  // 4: greet.v1.VersionsRequest
-	(*VersionsResponse)(nil), // 5: greet.v1.VersionsResponse
+	(*GreetRequest)(nil),          // 0: greet.v1.GreetRequest
+	(*GreetResponse)(nil),         // 1: greet.v1.GreetResponse
+	(*VersionRequest)(nil),        // 2: greet.v1.VersionRequest
+	(*VersionResponse)(nil),       // 3: greet.v1.VersionResponse
+	(*VersionsRequest)(nil),       // 4: greet.v1.VersionsRequest
+	(*VersionsResponse)(nil),      // 5: greet.v1.VersionsResponse
+	(*timestamppb.Timestamp)(nil), // 6: google.protobuf.Timestamp
 }
 var file_greet_v1_greet_proto_depIdxs = []int32{
-	3, // 0: greet.v1.VersionsResponse.version:type_name -> greet.v1.VersionResponse
+	6, // 0: greet.v1.VersionsResponse.build_time:type_name -> google.protobuf.Timestamp
 	0, // 1: greet.v1.GreetService.Greet:input_type -> greet.v1.GreetRequest
 	2, // 2: greet.v1.GreetService.Version:input_type -> greet.v1.VersionRequest
 	4, // 3: greet.v1.GreetService.Versions:input_type -> greet.v1.VersionsRequest

@@ -1,0 +1,4 @@
+enable-default-rules = true
+
+[rule.exported]
+disabled = true

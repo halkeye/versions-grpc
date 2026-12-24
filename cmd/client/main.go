@@ -1,3 +1,4 @@
+// Package main is the main client binary
 package main
 
 import (

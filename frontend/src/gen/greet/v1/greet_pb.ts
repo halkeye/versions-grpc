@@ -6,13 +6,15 @@ import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegen
 import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../buf/validate/validate_pb";
 import { file_google_api_annotations } from "../../google/api/annotations_pb";
+import type { Timestamp } from "@bufbuild/protobuf/wkt";
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file greet/v1/greet.proto.
  */
 export const file_greet_v1_greet: GenFile = /*@__PURE__*/
-  fileDesc("ChRncmVldC92MS9ncmVldC5wcm90bxIIZ3JlZXQudjEiJwoMR3JlZXRSZXF1ZXN0EhcKBG5hbWUYASABKAlCCbpIBnIEEAEYMiIhCg1HcmVldFJlc3BvbnNlEhAKCGdyZWV0aW5nGAEgASgJIhAKDlZlcnNpb25SZXF1ZXN0IlcKD1ZlcnNpb25SZXNwb25zZRISCgpnb192ZXJzaW9uGAEgASgJEgwKBHBhdGgYAiABKAkSDgoGY29tbWl0GAMgASgJEhIKCmJ1aWxkX3RpbWUYBCABKAkiEQoPVmVyc2lvbnNSZXF1ZXN0Ik4KEFZlcnNpb25zUmVzcG9uc2USDgoGc2VydmVyGAEgASgJEioKB3ZlcnNpb24YAiABKAsyGS5ncmVldC52MS5WZXJzaW9uUmVzcG9uc2Uy/QEKDEdyZWV0U2VydmljZRI9CgVHcmVldBIWLmdyZWV0LnYxLkdyZWV0UmVxdWVzdBoXLmdyZWV0LnYxLkdyZWV0UmVzcG9uc2UiA5ACARJTCgdWZXJzaW9uEhguZ3JlZXQudjEuVmVyc2lvblJlcXVlc3QaGS5ncmVldC52MS5WZXJzaW9uUmVzcG9uc2UiE5ACAYLT5JMCChIIL3ZlcnNpb24SWQoIVmVyc2lvbnMSGS5ncmVldC52MS5WZXJzaW9uc1JlcXVlc3QaGi5ncmVldC52MS5WZXJzaW9uc1Jlc3BvbnNlIhSQAgGC0+STAgsSCS92ZXJzaW9uczABQnkKDGNvbS5ncmVldC52MUIKR3JlZXRQcm90b1ABWhxleGFtcGxlL2dlbi9ncmVldC92MTtncmVldHYxogIDR1hYqgIIR3JlZXQuVjHKAghHcmVldFxWMeICFEdyZWV0XFYxXEdQQk1ldGFkYXRh6gIJR3JlZXQ6OlYxYgZwcm90bzM", [file_buf_validate_validate, file_google_api_annotations]);
+  fileDesc("ChRncmVldC92MS9ncmVldC5wcm90bxIIZ3JlZXQudjEiJwoMR3JlZXRSZXF1ZXN0EhcKBG5hbWUYASABKAlCCbpIBnIEEAEYMiIhCg1HcmVldFJlc3BvbnNlEhAKCGdyZWV0aW5nGAEgASgJIhAKDlZlcnNpb25SZXF1ZXN0IlcKD1ZlcnNpb25SZXNwb25zZRISCgpnb192ZXJzaW9uGAEgASgJEgwKBHBhdGgYAiABKAkSDgoGY29tbWl0GAMgASgJEhIKCmJ1aWxkX3RpbWUYBCABKAkiEQoPVmVyc2lvbnNSZXF1ZXN0InYKEFZlcnNpb25zUmVzcG9uc2USEAoIaG9zdG5hbWUYASABKAkSEAoIYXBwX25hbWUYAiABKAkSDgoGY29tbWl0GAMgASgJEi4KCmJ1aWxkX3RpbWUYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wMv0BCgxHcmVldFNlcnZpY2USPQoFR3JlZXQSFi5ncmVldC52MS5HcmVldFJlcXVlc3QaFy5ncmVldC52MS5HcmVldFJlc3BvbnNlIgOQAgESUwoHVmVyc2lvbhIYLmdyZWV0LnYxLlZlcnNpb25SZXF1ZXN0GhkuZ3JlZXQudjEuVmVyc2lvblJlc3BvbnNlIhOQAgGC0+STAgoSCC92ZXJzaW9uElkKCFZlcnNpb25zEhkuZ3JlZXQudjEuVmVyc2lvbnNSZXF1ZXN0GhouZ3JlZXQudjEuVmVyc2lvbnNSZXNwb25zZSIUkAIBgtPkkwILEgkvdmVyc2lvbnMwAUJ5Cgxjb20uZ3JlZXQudjFCCkdyZWV0UHJvdG9QAVocZXhhbXBsZS9nZW4vZ3JlZXQvdjE7Z3JlZXR2MaICA0dYWKoCCEdyZWV0LlYxygIIR3JlZXRcVjHiAhRHcmVldFxWMVxHUEJNZXRhZGF0YeoCCUdyZWV0OjpWMWIGcHJvdG8z", [file_buf_validate_validate, file_google_api_annotations, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message greet.v1.GreetRequest
@@ -111,14 +113,24 @@ export const VersionsRequestSchema: GenMessage<VersionsRequest> = /*@__PURE__*/
  */
 export type VersionsResponse = Message<"greet.v1.VersionsResponse"> & {
   /**
-   * @generated from field: string server = 1;
+   * @generated from field: string hostname = 1;
    */
-  server: string;
+  hostname: string;
 
   /**
-   * @generated from field: greet.v1.VersionResponse version = 2;
+   * @generated from field: string app_name = 2;
    */
-  version?: VersionResponse | undefined;
+  appName: string;
+
+  /**
+   * @generated from field: string commit = 3;
+   */
+  commit: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp build_time = 4;
+   */
+  buildTime?: Timestamp | undefined;
 };
 
 /**

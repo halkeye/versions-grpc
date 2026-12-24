@@ -156,6 +156,13 @@ components:
           description: A URL/resource name that uniquely identifies the type of the serialized message.
       additionalProperties: true
       description: Contains an arbitrary serialized message along with a @type that describes the type of the serialized message.
+    google.protobuf.Timestamp:
+      type: string
+      examples:
+        - "2023-01-15T01:30:15.01Z"
+        - "2024-12-25T12:00:00Z"
+      format: date-time
+      description: A point in time in RFC 3339 format, with up to nanosecond precision. Output uses UTC (`Z`); input may use an offset from UTC.
     google.rpc.Status:
       type: object
       properties:
@@ -218,12 +225,18 @@ components:
     greet.v1.VersionsResponse:
       type: object
       properties:
-        server:
+        hostname:
           type: string
-          title: server
-        version:
-          title: version
-          $ref: '#/components/schemas/greet.v1.VersionResponse'
+          title: hostname
+        appName:
+          type: string
+          title: app_name
+        commit:
+          type: string
+          title: commit
+        buildTime:
+          title: build_time
+          $ref: '#/components/schemas/google.protobuf.Timestamp'
       title: VersionsResponse
       additionalProperties: false
 security: []

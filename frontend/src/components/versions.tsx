@@ -3,10 +3,11 @@ import { GreetService } from "@pbgen/greet/v1/greet_pb";
 import { useImmer } from "use-immer";
 import { createClient } from "@connectrpc/connect";
 import { createConnectTransport } from "@connectrpc/connect-web";
+import type { Timestamp } from "@bufbuild/protobuf/wkt/google/protobuf/timestamp_pb.js";
 
 class ServerInfo {
   public sha: string = "";
-  public time: Date = new Date();
+  public time: Timestamp | undefined;
 }
 
 const transport = createConnectTransport({
@@ -23,11 +24,11 @@ export function Versions() {
       updateVersions({});
       for await (const version of greetClient.versions({}, { signal: signal })) {
         updateVersions((versions) => {
-          versions[version.server] = new ServerInfo();
-          versions[version.server].sha = version.version!.commit;
-          versions[version.server].time = new Date(version.version!.buildTime);
+          versions[version.hostname] = {
+            sha: version.commit,
+            time: version.buildTime,
+          };
         });
-        console.log(version);
       }
     },
     [updateVersions],
