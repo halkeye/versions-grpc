@@ -218,6 +218,7 @@ func (x *VersionResponse) GetBuildTime() string {
 
 type VersionsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	AppName       string                 `protobuf:"bytes,1,opt,name=app_name,json=appName,proto3" json:"app_name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -250,6 +251,13 @@ func (x *VersionsRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use VersionsRequest.ProtoReflect.Descriptor instead.
 func (*VersionsRequest) Descriptor() ([]byte, []int) {
 	return file_greet_v1_greet_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *VersionsRequest) GetAppName() string {
+	if x != nil {
+		return x.AppName
+	}
+	return ""
 }
 
 type VersionsResponse struct {
@@ -336,8 +344,9 @@ const file_greet_v1_greet_proto_rawDesc = "" +
 	"\x04path\x18\x02 \x01(\tR\x04path\x12\x16\n" +
 	"\x06commit\x18\x03 \x01(\tR\x06commit\x12\x1d\n" +
 	"\n" +
-	"build_time\x18\x04 \x01(\tR\tbuildTime\"\x11\n" +
-	"\x0fVersionsRequest\"\x9c\x01\n" +
+	"build_time\x18\x04 \x01(\tR\tbuildTime\"4\n" +
+	"\x0fVersionsRequest\x12!\n" +
+	"\bapp_name\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\aappName\"\x9c\x01\n" +
 	"\x10VersionsResponse\x12\x1a\n" +
 	"\bhostname\x18\x01 \x01(\tR\bhostname\x12\x19\n" +
 	"\bapp_name\x18\x02 \x01(\tR\aappName\x12\x16\n" +

@@ -67,6 +67,13 @@ paths:
         - greet.v1.GreetService
       summary: Versions
       operationId: greet.v1.GreetService.Versions
+      parameters:
+        - name: appName
+          in: query
+          required: true
+          schema:
+            type: string
+            title: app_name
       responses:
         default:
           description: An unexpected error response.
@@ -220,7 +227,13 @@ components:
       additionalProperties: false
     greet.v1.VersionsRequest:
       type: object
+      properties:
+        appName:
+          type: string
+          title: app_name
       title: VersionsRequest
+      required:
+        - appName
       additionalProperties: false
     greet.v1.VersionsResponse:
       type: object

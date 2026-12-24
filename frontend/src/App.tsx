@@ -4,7 +4,8 @@ import { Versions } from "@/components/versions";
 function App() {
   return (
     <>
-      <Versions />
+      <Versions appName="connect-go-example" />
+      <Versions appName="connect-go-example-2" />
     </>
   );
 }

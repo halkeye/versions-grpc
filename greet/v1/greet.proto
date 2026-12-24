@@ -26,7 +26,9 @@ message VersionResponse {
   string build_time = 4;
 }
 
-message VersionsRequest {}
+message VersionsRequest {
+  string app_name = 1 [(buf.validate.field).required = true];
+}
 
 message VersionsResponse {
   string hostname = 1;
