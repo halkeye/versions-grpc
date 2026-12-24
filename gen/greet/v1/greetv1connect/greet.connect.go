@@ -24,8 +24,6 @@ const (
 // reflection-formatted method names, remove the leading slash and convert the remaining slash to a
 // period.
 const (
-	// GreetServiceGreetProcedure is the procedure name of the GreetService's Greet RPC.
-	GreetServiceGreetProcedure = "/greet.v1.GreetService/Greet"
 	// GreetServiceVersionProcedure is the procedure name of the GreetService's Version RPC.
 	GreetServiceVersionProcedure = "/greet.v1.GreetService/Version"
 	// GreetServiceVersionsProcedure is the procedure name of the GreetService's Versions RPC.
@@ -33,14 +31,6 @@ const (
 )
 
 var (
-	greetServiceGreetSpec = sync.OnceValue(func() connect.Spec {
-		return connect.Spec{
-			StreamType:       connect.StreamTypeUnary,
-			Schema:           v1.File_greet_v1_greet_proto.Services().ByName("GreetService").Methods().ByName("Greet"),
-			Procedure:        GreetServiceGreetProcedure,
-			IdempotencyLevel: connect.IdempotencyNoSideEffects,
-		}
-	})
 	greetServiceVersionSpec = sync.OnceValue(func() connect.Spec {
 		return connect.Spec{
 			StreamType:       connect.StreamTypeUnary,
@@ -61,7 +51,6 @@ var (
 
 // GreetServiceClient is a client for the greet.v1.GreetService service.
 type GreetServiceClient interface {
-	Greet(context.Context, *v1.GreetRequest) (*v1.GreetResponse, error)
 	Version(context.Context, *v1.VersionRequest) (*v1.VersionResponse, error)
 	Versions(context.Context, *v1.VersionsRequest) (GreetServiceVersionsClientStream, error)
 }
@@ -94,7 +83,6 @@ func (s GreetServiceVersionsClientStream) Close() error {
 
 // GreetServiceHandler is an implementation of the greet.v1.GreetService service.
 type GreetServiceHandler interface {
-	Greet(context.Context, *v1.GreetRequest) (*v1.GreetResponse, error)
 	Version(context.Context, *v1.VersionRequest) (*v1.VersionResponse, error)
 	Versions(context.Context, *v1.VersionsRequest, GreetServiceVersionsServerStream) error
 }
@@ -103,7 +91,6 @@ type GreetServiceHandler interface {
 func RegisterGreetServiceHandler(server *connect.Server, svc GreetServiceHandler) {
 	adapter := greetServiceHandler{svc: svc}
 	server.Register(
-		connect.Method{Spec: greetServiceGreetSpec(), Handler: adapter.greet},
 		connect.Method{Spec: greetServiceVersionSpec(), Handler: adapter.version},
 		connect.Method{Spec: greetServiceVersionsSpec(), Handler: adapter.versions},
 	)
@@ -127,10 +114,6 @@ func (s GreetServiceVersionsServerStream) Send(res *v1.VersionsResponse) error {
 // UnimplementedGreetServiceHandler returns CodeUnimplemented from all methods.
 type UnimplementedGreetServiceHandler struct{}
 
-func (UnimplementedGreetServiceHandler) Greet(context.Context, *v1.GreetRequest) (*v1.GreetResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, "greet.v1.GreetService.Greet is not implemented")
-}
-
 func (UnimplementedGreetServiceHandler) Version(context.Context, *v1.VersionRequest) (*v1.VersionResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "greet.v1.GreetService.Version is not implemented")
 }
@@ -141,14 +124,6 @@ func (UnimplementedGreetServiceHandler) Versions(context.Context, *v1.VersionsRe
 
 type greetServiceClient struct {
 	client *connect.Client
-}
-
-func (c *greetServiceClient) Greet(ctx context.Context, req *v1.GreetRequest) (*v1.GreetResponse, error) {
-	var res v1.GreetResponse
-	if err := c.client.CallUnary(ctx, greetServiceGreetSpec(), req, &res); err != nil {
-		return nil, err
-	}
-	return &res, nil
 }
 
 func (c *greetServiceClient) Version(ctx context.Context, req *v1.VersionRequest) (*v1.VersionResponse, error) {
@@ -168,18 +143,6 @@ func (c *greetServiceClient) Versions(ctx context.Context, req *v1.VersionsReque
 }
 
 type greetServiceHandler struct{ svc GreetServiceHandler }
-
-func (h greetServiceHandler) greet(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
-	var req v1.GreetRequest
-	if err := stream.Receive(&req); err != nil {
-		return err
-	}
-	res, err := h.svc.Greet(ctx, &req)
-	if err != nil {
-		return err
-	}
-	return stream.Send(res)
-}
 
 func (h greetServiceHandler) version(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
 	var req v1.VersionRequest

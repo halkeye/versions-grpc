@@ -14,41 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file greet/v1/greet.proto.
  */
 export const file_greet_v1_greet: GenFile = /*@__PURE__*/
-  fileDesc("ChRncmVldC92MS9ncmVldC5wcm90bxIIZ3JlZXQudjEiJwoMR3JlZXRSZXF1ZXN0EhcKBG5hbWUYASABKAlCCbpIBnIEEAEYMiIhCg1HcmVldFJlc3BvbnNlEhAKCGdyZWV0aW5nGAEgASgJIhAKDlZlcnNpb25SZXF1ZXN0IlcKD1ZlcnNpb25SZXNwb25zZRISCgpnb192ZXJzaW9uGAEgASgJEgwKBHBhdGgYAiABKAkSDgoGY29tbWl0GAMgASgJEhIKCmJ1aWxkX3RpbWUYBCABKAkiKwoPVmVyc2lvbnNSZXF1ZXN0EhgKCGFwcF9uYW1lGAEgASgJQga6SAPIAQEidgoQVmVyc2lvbnNSZXNwb25zZRIQCghob3N0bmFtZRgBIAEoCRIQCghhcHBfbmFtZRgCIAEoCRIOCgZjb21taXQYAyABKAkSLgoKYnVpbGRfdGltZRgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAy/QEKDEdyZWV0U2VydmljZRI9CgVHcmVldBIWLmdyZWV0LnYxLkdyZWV0UmVxdWVzdBoXLmdyZWV0LnYxLkdyZWV0UmVzcG9uc2UiA5ACARJTCgdWZXJzaW9uEhguZ3JlZXQudjEuVmVyc2lvblJlcXVlc3QaGS5ncmVldC52MS5WZXJzaW9uUmVzcG9uc2UiE5ACAYLT5JMCChIIL3ZlcnNpb24SWQoIVmVyc2lvbnMSGS5ncmVldC52MS5WZXJzaW9uc1JlcXVlc3QaGi5ncmVldC52MS5WZXJzaW9uc1Jlc3BvbnNlIhSQAgGC0+STAgsSCS92ZXJzaW9uczABQnkKDGNvbS5ncmVldC52MUIKR3JlZXRQcm90b1ABWhxleGFtcGxlL2dlbi9ncmVldC92MTtncmVldHYxogIDR1hYqgIIR3JlZXQuVjHKAghHcmVldFxWMeICFEdyZWV0XFYxXEdQQk1ldGFkYXRh6gIJR3JlZXQ6OlYxYgZwcm90bzM", [file_buf_validate_validate, file_google_api_annotations, file_google_protobuf_timestamp]);
-
-/**
- * @generated from message greet.v1.GreetRequest
- */
-export type GreetRequest = Message<"greet.v1.GreetRequest"> & {
-  /**
-   * @generated from field: string name = 1;
-   */
-  name: string;
-};
-
-/**
- * Describes the message greet.v1.GreetRequest.
- * Use `create(GreetRequestSchema)` to create a new message.
- */
-export const GreetRequestSchema: GenMessage<GreetRequest> = /*@__PURE__*/
-  messageDesc(file_greet_v1_greet, 0);
-
-/**
- * @generated from message greet.v1.GreetResponse
- */
-export type GreetResponse = Message<"greet.v1.GreetResponse"> & {
-  /**
-   * @generated from field: string greeting = 1;
-   */
-  greeting: string;
-};
-
-/**
- * Describes the message greet.v1.GreetResponse.
- * Use `create(GreetResponseSchema)` to create a new message.
- */
-export const GreetResponseSchema: GenMessage<GreetResponse> = /*@__PURE__*/
-  messageDesc(file_greet_v1_greet, 1);
+  fileDesc("ChRncmVldC92MS9ncmVldC5wcm90bxIIZ3JlZXQudjEiEAoOVmVyc2lvblJlcXVlc3QiVwoPVmVyc2lvblJlc3BvbnNlEhIKCmdvX3ZlcnNpb24YASABKAkSDAoEcGF0aBgCIAEoCRIOCgZjb21taXQYAyABKAkSEgoKYnVpbGRfdGltZRgEIAEoCSIxCg9WZXJzaW9uc1JlcXVlc3QSHgoIYXBwX25hbWUYASABKAlCDLpICcgBAXIEEAEYMiJ2ChBWZXJzaW9uc1Jlc3BvbnNlEhAKCGhvc3RuYW1lGAEgASgJEhAKCGFwcF9uYW1lGAIgASgJEg4KBmNvbW1pdBgDIAEoCRIuCgpidWlsZF90aW1lGAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcDK+AQoMR3JlZXRTZXJ2aWNlElMKB1ZlcnNpb24SGC5ncmVldC52MS5WZXJzaW9uUmVxdWVzdBoZLmdyZWV0LnYxLlZlcnNpb25SZXNwb25zZSITkAIBgtPkkwIKEggvdmVyc2lvbhJZCghWZXJzaW9ucxIZLmdyZWV0LnYxLlZlcnNpb25zUmVxdWVzdBoaLmdyZWV0LnYxLlZlcnNpb25zUmVzcG9uc2UiFJACAYLT5JMCCxIJL3ZlcnNpb25zMAFCeQoMY29tLmdyZWV0LnYxQgpHcmVldFByb3RvUAFaHGV4YW1wbGUvZ2VuL2dyZWV0L3YxO2dyZWV0djGiAgNHWFiqAghHcmVldC5WMcoCCEdyZWV0XFYx4gIUR3JlZXRcVjFcR1BCTWV0YWRhdGHqAglHcmVldDo6VjFiBnByb3RvMw", [file_buf_validate_validate, file_google_api_annotations, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message greet.v1.VersionRequest
@@ -61,7 +27,7 @@ export type VersionRequest = Message<"greet.v1.VersionRequest"> & {
  * Use `create(VersionRequestSchema)` to create a new message.
  */
 export const VersionRequestSchema: GenMessage<VersionRequest> = /*@__PURE__*/
-  messageDesc(file_greet_v1_greet, 2);
+  messageDesc(file_greet_v1_greet, 0);
 
 /**
  * @generated from message greet.v1.VersionResponse
@@ -93,7 +59,7 @@ export type VersionResponse = Message<"greet.v1.VersionResponse"> & {
  * Use `create(VersionResponseSchema)` to create a new message.
  */
 export const VersionResponseSchema: GenMessage<VersionResponse> = /*@__PURE__*/
-  messageDesc(file_greet_v1_greet, 3);
+  messageDesc(file_greet_v1_greet, 1);
 
 /**
  * @generated from message greet.v1.VersionsRequest
@@ -110,7 +76,7 @@ export type VersionsRequest = Message<"greet.v1.VersionsRequest"> & {
  * Use `create(VersionsRequestSchema)` to create a new message.
  */
 export const VersionsRequestSchema: GenMessage<VersionsRequest> = /*@__PURE__*/
-  messageDesc(file_greet_v1_greet, 4);
+  messageDesc(file_greet_v1_greet, 2);
 
 /**
  * @generated from message greet.v1.VersionsResponse
@@ -142,20 +108,12 @@ export type VersionsResponse = Message<"greet.v1.VersionsResponse"> & {
  * Use `create(VersionsResponseSchema)` to create a new message.
  */
 export const VersionsResponseSchema: GenMessage<VersionsResponse> = /*@__PURE__*/
-  messageDesc(file_greet_v1_greet, 5);
+  messageDesc(file_greet_v1_greet, 3);
 
 /**
  * @generated from service greet.v1.GreetService
  */
 export const GreetService: GenService<{
-  /**
-   * @generated from rpc greet.v1.GreetService.Greet
-   */
-  greet: {
-    methodKind: "unary";
-    input: typeof GreetRequestSchema;
-    output: typeof GreetResponseSchema;
-  },
   /**
    * @generated from rpc greet.v1.GreetService.Version
    */

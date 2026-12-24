@@ -19,12 +19,7 @@ import (
 
 type GreetServer struct{}
 
-func (s *GreetServer) Greet(_ context.Context, req *greetv1.GreetRequest) (*greetv1.GreetResponse, error) {
-	res := &greetv1.GreetResponse{
-		Greeting: fmt.Sprintf("Hello, %s!", req.Name),
-	}
-	return res, nil
-}
+var _ greetv1connect.GreetServiceHandler = &GreetServer{}
 
 func (s *GreetServer) Version(_ context.Context, _ *greetv1.VersionRequest) (*greetv1.VersionResponse, error) {
 	info, ok := debug.ReadBuildInfo()

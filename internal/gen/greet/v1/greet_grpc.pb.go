@@ -19,7 +19,6 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	GreetService_Greet_FullMethodName    = "/greet.v1.GreetService/Greet"
 	GreetService_Version_FullMethodName  = "/greet.v1.GreetService/Version"
 	GreetService_Versions_FullMethodName = "/greet.v1.GreetService/Versions"
 )
@@ -28,7 +27,6 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type GreetServiceClient interface {
-	Greet(ctx context.Context, in *GreetRequest, opts ...grpc.CallOption) (*GreetResponse, error)
 	Version(ctx context.Context, in *VersionRequest, opts ...grpc.CallOption) (*VersionResponse, error)
 	Versions(ctx context.Context, in *VersionsRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[VersionsResponse], error)
 }
@@ -39,16 +37,6 @@ type greetServiceClient struct {
 
 func NewGreetServiceClient(cc grpc.ClientConnInterface) GreetServiceClient {
 	return &greetServiceClient{cc}
-}
-
-func (c *greetServiceClient) Greet(ctx context.Context, in *GreetRequest, opts ...grpc.CallOption) (*GreetResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GreetResponse)
-	err := c.cc.Invoke(ctx, GreetService_Greet_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
 }
 
 func (c *greetServiceClient) Version(ctx context.Context, in *VersionRequest, opts ...grpc.CallOption) (*VersionResponse, error) {
@@ -84,7 +72,6 @@ type GreetService_VersionsClient = grpc.ServerStreamingClient[VersionsResponse]
 // All implementations must embed UnimplementedGreetServiceServer
 // for forward compatibility.
 type GreetServiceServer interface {
-	Greet(context.Context, *GreetRequest) (*GreetResponse, error)
 	Version(context.Context, *VersionRequest) (*VersionResponse, error)
 	Versions(*VersionsRequest, grpc.ServerStreamingServer[VersionsResponse]) error
 	mustEmbedUnimplementedGreetServiceServer()
@@ -97,9 +84,6 @@ type GreetServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedGreetServiceServer struct{}
 
-func (UnimplementedGreetServiceServer) Greet(context.Context, *GreetRequest) (*GreetResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method Greet not implemented")
-}
 func (UnimplementedGreetServiceServer) Version(context.Context, *VersionRequest) (*VersionResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Version not implemented")
 }
@@ -125,24 +109,6 @@ func RegisterGreetServiceServer(s grpc.ServiceRegistrar, srv GreetServiceServer)
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&GreetService_ServiceDesc, srv)
-}
-
-func _GreetService_Greet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GreetRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(GreetServiceServer).Greet(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: GreetService_Greet_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(GreetServiceServer).Greet(ctx, req.(*GreetRequest))
-	}
-	return interceptor(ctx, in, info, handler)
 }
 
 func _GreetService_Version_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -181,10 +147,6 @@ var GreetService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "greet.v1.GreetService",
 	HandlerType: (*GreetServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
-		{
-			MethodName: "Greet",
-			Handler:    _GreetService_Greet_Handler,
-		},
 		{
 			MethodName: "Version",
 			Handler:    _GreetService_Version_Handler,

@@ -6,17 +6,6 @@ import "buf/validate/validate.proto";
 import "google/api/annotations.proto";
 import "google/protobuf/timestamp.proto";
 
-message GreetRequest {
-  string name = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 50
-  }];
-}
-
-message GreetResponse {
-  string greeting = 1;
-}
-
 message VersionRequest {}
 
 message VersionResponse {
@@ -27,7 +16,13 @@ message VersionResponse {
 }
 
 message VersionsRequest {
-  string app_name = 1 [(buf.validate.field).required = true];
+  string app_name = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      min_len: 1
+      max_len: 50
+    }
+  ];
 }
 
 message VersionsResponse {
@@ -38,10 +33,6 @@ message VersionsResponse {
 }
 
 service GreetService {
-  rpc Greet(GreetRequest) returns (GreetResponse) {
-    option idempotency_level = NO_SIDE_EFFECTS;
-  }
-
   rpc Version(VersionRequest) returns (VersionResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
     option (google.api.http) = {get: "/version"};
