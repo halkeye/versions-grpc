@@ -1,6 +1,6 @@
 module example
 
-go 1.27.5
+go 1.27
 
 tool (
 	connectrpc.com/connect/v2/cmd/protoc-gen-connect-go

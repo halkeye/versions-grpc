@@ -1,5 +1,5 @@
 import { useCallback, useEffect } from "react";
-import { GreetService } from "../../gen/greet/v1/greet_pb";
+import { GreetService } from "@pbgen/greet/v1/greet_pb";
 import { useImmer } from "use-immer";
 import { createClient } from "@connectrpc/connect";
 import { createConnectTransport } from "@connectrpc/connect-web";

@@ -1,3 +1,4 @@
+// Package middleware is a collection of various http middleware
 package middleware
 
 import (

@@ -23,7 +23,15 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
-    "noFallthroughCasesInSwitch": true
+    "noFallthroughCasesInSwitch": true,
+    "paths": {
+      "@/*": [
+        "./frontend/src/*"
+      ],
+      "@pbgen/*": [
+        "./frontend/src/gen/*"
+      ]
+    }
   },
   "include": [
     "frontend/src"

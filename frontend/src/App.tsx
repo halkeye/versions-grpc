@@ -1,5 +1,5 @@
 import "./App.css";
-import { Versions } from "./components/versions";
+import { Versions } from "@/components/versions";
 
 function App() {
   return (
