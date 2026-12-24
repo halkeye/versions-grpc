@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useImmer } from "use-immer";
 import { timestampDate } from "@bufbuild/protobuf/wkt";
-import { GreetService, type VersionsResponse } from "@pbgen/greet/v1/greet_pb";
+import { VersionsService, type VersionsResponse } from "@pbgen/versions/v1/versions_pb";
 import { useClient } from "@/hooks/use-client";
 import "./versions.css";
 
@@ -112,7 +112,7 @@ function ChainIcon() {
 }
 
 export function Versions({ appName }: VersionsProps) {
-  const greetClient = useClient(GreetService);
+  const versionsClient = useClient(VersionsService);
   const now = useNow();
   const [instances, updateInstances] = useImmer<
     Record<string, Omit<VersionsResponse, "$typeName">>
@@ -121,7 +121,7 @@ export function Versions({ appName }: VersionsProps) {
   const fetchVersions = useCallback(
     async (signal: AbortSignal) => {
       updateInstances({});
-      for await (const version of greetClient.versions({ appName }, { signal })) {
+      for await (const version of versionsClient.versions({ appName }, { signal })) {
         updateInstances((draft) => {
           draft[version.hostname] = {
             hostname: version.hostname,
@@ -132,7 +132,7 @@ export function Versions({ appName }: VersionsProps) {
         });
       }
     },
-    [greetClient, updateInstances, appName],
+    [versionsClient, updateInstances, appName],
   );
 
   useEffect(() => {

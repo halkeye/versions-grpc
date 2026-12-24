@@ -7,8 +7,8 @@ import (
 	"log"
 	"net/http"
 
-	greetv1 "example/gen/greet/v1"
-	"example/gen/greet/v1/greetv1connect"
+	versionsv1 "example/gen/versions/v1"
+	"example/gen/versions/v1/versionsv1connect"
 
 	"connectrpc.com/connect/v2"
 	"connectrpc.com/connect/v2/connecthttp"
@@ -21,7 +21,7 @@ func main() {
 		log.Fatal(err)
 	}
 
-	client := greetv1connect.NewGreetServiceClient(
+	client := versionsv1connect.NewVersionsServiceClient(
 		connect.NewClient(
 			connecthttp.NewTransport(http.DefaultClient, "http://localhost:8080", connecthttp.WithGRPC()),
 			otelClient,
@@ -29,7 +29,7 @@ func main() {
 	)
 	res, err := client.Version(
 		context.Background(),
-		&greetv1.VersionRequest{},
+		&versionsv1.VersionRequest{},
 	)
 	if err != nil {
 		log.Println(connect.CodeOf(err))

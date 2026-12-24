@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-package greet.v1;
+package versions.v1;
 
 import "buf/validate/validate.proto";
 import "google/api/annotations.proto";
@@ -32,7 +32,7 @@ message VersionsResponse {
   google.protobuf.Timestamp build_time = 4;
 }
 
-service GreetService {
+service VersionsService {
   rpc Version(VersionRequest) returns (VersionResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
     option (google.api.http) = {get: "/version"};

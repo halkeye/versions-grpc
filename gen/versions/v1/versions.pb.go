@@ -2,9 +2,9 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        (unknown)
-// source: greet/v1/greet.proto
+// source: versions/v1/versions.proto
 
-package greetv1
+package versionsv1
 
 import (
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
@@ -32,7 +32,7 @@ type VersionRequest struct {
 
 func (x *VersionRequest) Reset() {
 	*x = VersionRequest{}
-	mi := &file_greet_v1_greet_proto_msgTypes[0]
+	mi := &file_versions_v1_versions_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -44,7 +44,7 @@ func (x *VersionRequest) String() string {
 func (*VersionRequest) ProtoMessage() {}
 
 func (x *VersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_greet_v1_greet_proto_msgTypes[0]
+	mi := &file_versions_v1_versions_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -57,7 +57,7 @@ func (x *VersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VersionRequest.ProtoReflect.Descriptor instead.
 func (*VersionRequest) Descriptor() ([]byte, []int) {
-	return file_greet_v1_greet_proto_rawDescGZIP(), []int{0}
+	return file_versions_v1_versions_proto_rawDescGZIP(), []int{0}
 }
 
 type VersionResponse struct {
@@ -72,7 +72,7 @@ type VersionResponse struct {
 
 func (x *VersionResponse) Reset() {
 	*x = VersionResponse{}
-	mi := &file_greet_v1_greet_proto_msgTypes[1]
+	mi := &file_versions_v1_versions_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -84,7 +84,7 @@ func (x *VersionResponse) String() string {
 func (*VersionResponse) ProtoMessage() {}
 
 func (x *VersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_greet_v1_greet_proto_msgTypes[1]
+	mi := &file_versions_v1_versions_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -97,7 +97,7 @@ func (x *VersionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VersionResponse.ProtoReflect.Descriptor instead.
 func (*VersionResponse) Descriptor() ([]byte, []int) {
-	return file_greet_v1_greet_proto_rawDescGZIP(), []int{1}
+	return file_versions_v1_versions_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *VersionResponse) GetGoVersion() string {
@@ -137,7 +137,7 @@ type VersionsRequest struct {
 
 func (x *VersionsRequest) Reset() {
 	*x = VersionsRequest{}
-	mi := &file_greet_v1_greet_proto_msgTypes[2]
+	mi := &file_versions_v1_versions_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -149,7 +149,7 @@ func (x *VersionsRequest) String() string {
 func (*VersionsRequest) ProtoMessage() {}
 
 func (x *VersionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_greet_v1_greet_proto_msgTypes[2]
+	mi := &file_versions_v1_versions_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -162,7 +162,7 @@ func (x *VersionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VersionsRequest.ProtoReflect.Descriptor instead.
 func (*VersionsRequest) Descriptor() ([]byte, []int) {
-	return file_greet_v1_greet_proto_rawDescGZIP(), []int{2}
+	return file_versions_v1_versions_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *VersionsRequest) GetAppName() string {
@@ -184,7 +184,7 @@ type VersionsResponse struct {
 
 func (x *VersionsResponse) Reset() {
 	*x = VersionsResponse{}
-	mi := &file_greet_v1_greet_proto_msgTypes[3]
+	mi := &file_versions_v1_versions_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -196,7 +196,7 @@ func (x *VersionsResponse) String() string {
 func (*VersionsResponse) ProtoMessage() {}
 
 func (x *VersionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_greet_v1_greet_proto_msgTypes[3]
+	mi := &file_versions_v1_versions_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -209,7 +209,7 @@ func (x *VersionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VersionsResponse.ProtoReflect.Descriptor instead.
 func (*VersionsResponse) Descriptor() ([]byte, []int) {
-	return file_greet_v1_greet_proto_rawDescGZIP(), []int{3}
+	return file_versions_v1_versions_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *VersionsResponse) GetHostname() string {
@@ -240,11 +240,11 @@ func (x *VersionsResponse) GetBuildTime() *timestamppb.Timestamp {
 	return nil
 }
 
-var File_greet_v1_greet_proto protoreflect.FileDescriptor
+var File_versions_v1_versions_proto protoreflect.FileDescriptor
 
-const file_greet_v1_greet_proto_rawDesc = "" +
+const file_versions_v1_versions_proto_rawDesc = "" +
 	"\n" +
-	"\x14greet/v1/greet.proto\x12\bgreet.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x10\n" +
+	"\x1aversions/v1/versions.proto\x12\vversions.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x10\n" +
 	"\x0eVersionRequest\"{\n" +
 	"\x0fVersionResponse\x12\x1d\n" +
 	"\n" +
@@ -260,40 +260,39 @@ const file_greet_v1_greet_proto_rawDesc = "" +
 	"\bapp_name\x18\x02 \x01(\tR\aappName\x12\x16\n" +
 	"\x06commit\x18\x03 \x01(\tR\x06commit\x129\n" +
 	"\n" +
-	"build_time\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tbuildTime2\xbe\x01\n" +
-	"\fGreetService\x12S\n" +
-	"\aVersion\x12\x18.greet.v1.VersionRequest\x1a\x19.greet.v1.VersionResponse\"\x13\x82\xd3\xe4\x93\x02\n" +
-	"\x12\b/version\x90\x02\x01\x12Y\n" +
-	"\bVersions\x12\x19.greet.v1.VersionsRequest\x1a\x1a.greet.v1.VersionsResponse\"\x14\x82\xd3\xe4\x93\x02\v\x12\t/versions\x90\x02\x010\x01By\n" +
-	"\fcom.greet.v1B\n" +
-	"GreetProtoP\x01Z\x1cexample/gen/greet/v1;greetv1\xa2\x02\x03GXX\xaa\x02\bGreet.V1\xca\x02\bGreet\\V1\xe2\x02\x14Greet\\V1\\GPBMetadata\xea\x02\tGreet::V1b\x06proto3"
+	"build_time\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tbuildTime2\xcd\x01\n" +
+	"\x0fVersionsService\x12Y\n" +
+	"\aVersion\x12\x1b.versions.v1.VersionRequest\x1a\x1c.versions.v1.VersionResponse\"\x13\x82\xd3\xe4\x93\x02\n" +
+	"\x12\b/version\x90\x02\x01\x12_\n" +
+	"\bVersions\x12\x1c.versions.v1.VersionsRequest\x1a\x1d.versions.v1.VersionsResponse\"\x14\x82\xd3\xe4\x93\x02\v\x12\t/versions\x90\x02\x010\x01B\x91\x01\n" +
+	"\x0fcom.versions.v1B\rVersionsProtoP\x01Z\"example/gen/versions/v1;versionsv1\xa2\x02\x03VXX\xaa\x02\vVersions.V1\xca\x02\vVersions\\V1\xe2\x02\x17Versions\\V1\\GPBMetadata\xea\x02\fVersions::V1b\x06proto3"
 
 var (
-	file_greet_v1_greet_proto_rawDescOnce sync.Once
-	file_greet_v1_greet_proto_rawDescData []byte
+	file_versions_v1_versions_proto_rawDescOnce sync.Once
+	file_versions_v1_versions_proto_rawDescData []byte
 )
 
-func file_greet_v1_greet_proto_rawDescGZIP() []byte {
-	file_greet_v1_greet_proto_rawDescOnce.Do(func() {
-		file_greet_v1_greet_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_greet_v1_greet_proto_rawDesc), len(file_greet_v1_greet_proto_rawDesc)))
+func file_versions_v1_versions_proto_rawDescGZIP() []byte {
+	file_versions_v1_versions_proto_rawDescOnce.Do(func() {
+		file_versions_v1_versions_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_versions_v1_versions_proto_rawDesc), len(file_versions_v1_versions_proto_rawDesc)))
 	})
-	return file_greet_v1_greet_proto_rawDescData
+	return file_versions_v1_versions_proto_rawDescData
 }
 
-var file_greet_v1_greet_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
-var file_greet_v1_greet_proto_goTypes = []any{
-	(*VersionRequest)(nil),        // 0: greet.v1.VersionRequest
-	(*VersionResponse)(nil),       // 1: greet.v1.VersionResponse
-	(*VersionsRequest)(nil),       // 2: greet.v1.VersionsRequest
-	(*VersionsResponse)(nil),      // 3: greet.v1.VersionsResponse
+var file_versions_v1_versions_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_versions_v1_versions_proto_goTypes = []any{
+	(*VersionRequest)(nil),        // 0: versions.v1.VersionRequest
+	(*VersionResponse)(nil),       // 1: versions.v1.VersionResponse
+	(*VersionsRequest)(nil),       // 2: versions.v1.VersionsRequest
+	(*VersionsResponse)(nil),      // 3: versions.v1.VersionsResponse
 	(*timestamppb.Timestamp)(nil), // 4: google.protobuf.Timestamp
 }
-var file_greet_v1_greet_proto_depIdxs = []int32{
-	4, // 0: greet.v1.VersionsResponse.build_time:type_name -> google.protobuf.Timestamp
-	0, // 1: greet.v1.GreetService.Version:input_type -> greet.v1.VersionRequest
-	2, // 2: greet.v1.GreetService.Versions:input_type -> greet.v1.VersionsRequest
-	1, // 3: greet.v1.GreetService.Version:output_type -> greet.v1.VersionResponse
-	3, // 4: greet.v1.GreetService.Versions:output_type -> greet.v1.VersionsResponse
+var file_versions_v1_versions_proto_depIdxs = []int32{
+	4, // 0: versions.v1.VersionsResponse.build_time:type_name -> google.protobuf.Timestamp
+	0, // 1: versions.v1.VersionsService.Version:input_type -> versions.v1.VersionRequest
+	2, // 2: versions.v1.VersionsService.Versions:input_type -> versions.v1.VersionsRequest
+	1, // 3: versions.v1.VersionsService.Version:output_type -> versions.v1.VersionResponse
+	3, // 4: versions.v1.VersionsService.Versions:output_type -> versions.v1.VersionsResponse
 	3, // [3:5] is the sub-list for method output_type
 	1, // [1:3] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
@@ -301,26 +300,26 @@ var file_greet_v1_greet_proto_depIdxs = []int32{
 	0, // [0:1] is the sub-list for field type_name
 }
 
-func init() { file_greet_v1_greet_proto_init() }
-func file_greet_v1_greet_proto_init() {
-	if File_greet_v1_greet_proto != nil {
+func init() { file_versions_v1_versions_proto_init() }
+func file_versions_v1_versions_proto_init() {
+	if File_versions_v1_versions_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_greet_v1_greet_proto_rawDesc), len(file_greet_v1_greet_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_versions_v1_versions_proto_rawDesc), len(file_versions_v1_versions_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_greet_v1_greet_proto_goTypes,
-		DependencyIndexes: file_greet_v1_greet_proto_depIdxs,
-		MessageInfos:      file_greet_v1_greet_proto_msgTypes,
+		GoTypes:           file_versions_v1_versions_proto_goTypes,
+		DependencyIndexes: file_versions_v1_versions_proto_depIdxs,
+		MessageInfos:      file_versions_v1_versions_proto_msgTypes,
 	}.Build()
-	File_greet_v1_greet_proto = out.File
-	file_greet_v1_greet_proto_goTypes = nil
-	file_greet_v1_greet_proto_depIdxs = nil
+	File_versions_v1_versions_proto = out.File
+	file_versions_v1_versions_proto_goTypes = nil
+	file_versions_v1_versions_proto_depIdxs = nil
 }

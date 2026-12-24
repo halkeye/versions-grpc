@@ -1,15 +1,15 @@
 openapi: 3.1.0
 info:
-  title: greet.v1
-  description: API documentation for greet.v1
+  title: versions.v1
+  description: API documentation for versions.v1
   version: 1.0.0
 paths:
   /version:
     get:
       tags:
-        - greet.v1.GreetService
+        - versions.v1.VersionsService
       summary: Version
-      operationId: greet.v1.GreetService.Version
+      operationId: versions.v1.VersionsService.Version
       responses:
         default:
           description: An unexpected error response.
@@ -22,13 +22,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/greet.v1.VersionResponse'
+                $ref: '#/components/schemas/versions.v1.VersionResponse'
   /versions:
     get:
       tags:
-        - greet.v1.GreetService
+        - versions.v1.VersionsService
       summary: Versions
-      operationId: greet.v1.GreetService.Versions
+      operationId: versions.v1.VersionsService.Versions
       parameters:
         - name: appName
           in: query
@@ -50,7 +50,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/greet.v1.VersionsResponse'
+                $ref: '#/components/schemas/versions.v1.VersionsResponse'
 components:
   schemas:
     google.protobuf.Any:
@@ -84,11 +84,11 @@ components:
             $ref: '#/components/schemas/google.protobuf.Any'
           description: A list of messages that carry the error details.
       description: The Status type defines a logical error model suitable for gRPC and REST APIs.
-    greet.v1.VersionRequest:
+    versions.v1.VersionRequest:
       type: object
       title: VersionRequest
       additionalProperties: false
-    greet.v1.VersionResponse:
+    versions.v1.VersionResponse:
       type: object
       properties:
         goVersion:
@@ -105,7 +105,7 @@ components:
           title: build_time
       title: VersionResponse
       additionalProperties: false
-    greet.v1.VersionsRequest:
+    versions.v1.VersionsRequest:
       type: object
       properties:
         appName:
@@ -117,7 +117,7 @@ components:
       required:
         - appName
       additionalProperties: false
-    greet.v1.VersionsResponse:
+    versions.v1.VersionsResponse:
       type: object
       properties:
         hostname:
@@ -136,4 +136,4 @@ components:
       additionalProperties: false
 security: []
 tags:
-  - name: greet.v1.GreetService
+  - name: versions.v1.VersionsService
