@@ -1,1 +1,36 @@
 /* App */
+.start {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.start-button {
+  font: inherit;
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 28px 96px;
+  border: 2px solid var(--accent-border);
+  border-radius: 16px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.1s, background 0.15s, color 0.15s;
+}
+
+.start-button:hover {
+  color: var(--bg);
+  background: var(--accent);
+}
+
+.start-button:active {
+  transform: scale(0.97);
+}
+
+.start-button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}

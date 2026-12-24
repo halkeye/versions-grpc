@@ -2,7 +2,7 @@
 package main
 
 import (
-	"embed"
+	"flag"
 	"fmt"
 	"log"
 	"log/slog"
@@ -25,6 +25,10 @@ import (
 )
 
 func main() {
+	staticDir := flag.String("staticdir", "", "serve the built frontend from this directory instead of proxying to the Vite dev server")
+	viteURL := flag.String("viteurl", "http://localhost:5173", "Vite dev server to proxy the frontend to when -staticdir is not set")
+	flag.Parse()
+
 	defer func() {
 		if r := recover(); r != nil {
 			slog.Error("Recovered in main", "err", r)
@@ -56,13 +60,20 @@ func main() {
 		log.Fatal(err)
 	}
 	mux.Handle("/api/", http.StripPrefix("/api", submux))
-	mux.Handle("/", frontendHandler("http://localhost:5173"))
-	// } else {
-	// 	serverRoot, _ := fs.Sub(StaticFiles, "static")
-	// 	mux.Handle("/", http.FileServerFS(serverRoot))
-	// }
-
-	// log.Fatal(http.ListenAndServe(":8080", mux))
+	if *staticDir != "" {
+		info, err := os.Stat(*staticDir)
+		if err != nil {
+			log.Fatalf("staticdir: %v", err)
+		}
+		if !info.IsDir() {
+			log.Fatalf("staticdir: %s is not a directory", *staticDir)
+		}
+		slog.Info("serving frontend from directory", "dir", *staticDir)
+		mux.Handle("/", http.FileServerFS(os.DirFS(*staticDir)))
+	} else {
+		slog.Info("proxying frontend to vite", "url", *viteURL)
+		mux.Handle("/", frontendHandler(*viteURL))
+	}
 
 	p := new(http.Protocols)
 	p.SetHTTP1(true)
@@ -75,8 +86,6 @@ func main() {
 	}
 	log.Fatal(s.ListenAndServe())
 }
-
-var StaticFiles embed.FS
 
 func frontendHandler(target string) http.Handler {
 	url, err := url.Parse(target)

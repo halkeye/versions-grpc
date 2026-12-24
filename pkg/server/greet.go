@@ -51,7 +51,7 @@ func (s *GreetServer) Version(_ context.Context, _ *greetv1.VersionRequest) (*gr
 }
 
 func (s *GreetServer) Versions(_ context.Context, _ *greetv1.VersionsRequest, stream greetv1connect.GreetServiceVersionsServerStream) error {
-	send, done := streaming.ChanSend[*greetv1.VersionsResponse](context.Background(), stream)
+	send, done := streaming.ChanSend(context.Background(), stream)
 
 	var wg sync.WaitGroup
 	for idx := range 10 {

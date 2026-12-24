@@ -32,9 +32,6 @@ RUN go mod download && go mod verify
 # Copy source code
 COPY . .
 
-# Copy built webcomponent from node-builder
-COPY --from=node-builder /build/frontend/dist ./static/
-
 # Build the application
 # CGO_ENABLED=0 for static binary
 # -ldflags="-w -s" to strip debug info and reduce binary size
@@ -62,6 +59,9 @@ WORKDIR /app
 # Copy binary from builder
 COPY --from=builder /build/connect-go-example /app/connect-go-example
 
+# Copy built frontend assets from node-builder
+COPY --from=node-builder /build/frontend/dist /app/static
+
 # Change ownership
 RUN chown -R appuser:appuser /app
 
@@ -72,4 +72,4 @@ USER 1000
 EXPOSE 8080
 
 # Run the application
-CMD ["/app/omnitar", "server"]
+CMD ["/app/connect-go-example", "-staticdir", "/app/static"]
