@@ -3,7 +3,45 @@ info:
   title: versions.v1
   description: API documentation for versions.v1
   version: 1.0.0
-paths: {}
+paths:
+  /versions.v1.VersionsService/Apps:
+    post:
+      tags:
+        - versions.v1.VersionsService
+      summary: Apps
+      operationId: versions.v1.VersionsService.Apps
+      parameters:
+        - name: Connect-Protocol-Version
+          in: header
+          description: Define the version of the Connect protocol
+          schema:
+            $ref: '#/components/schemas/connect-protocol-version'
+          example: 1
+        - name: Connect-Timeout-Ms
+          in: header
+          description: Define the timeout, in ms
+          schema:
+            $ref: '#/components/schemas/connect-timeout-header'
+          example: 1000
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/versions.v1.AppsRequest'
+        required: true
+      responses:
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/connect.error'
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/versions.v1.AppsResponse'
 components:
   schemas:
     connect-protocol-version:
@@ -79,6 +117,20 @@ components:
         - "2024-12-25T12:00:00Z"
       format: date-time
       description: A point in time in RFC 3339 format, with up to nanosecond precision. Output uses UTC (`Z`); input may use an offset from UTC.
+    versions.v1.AppsRequest:
+      type: object
+      title: AppsRequest
+      additionalProperties: false
+    versions.v1.AppsResponse:
+      type: object
+      properties:
+        appNames:
+          type: array
+          items:
+            type: string
+          title: app_names
+      title: AppsResponse
+      additionalProperties: false
     versions.v1.VersionsRequest:
       type: object
       properties:

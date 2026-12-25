@@ -22,8 +22,18 @@ message VersionsResponse {
   google.protobuf.Timestamp build_time = 4;
 }
 
+message AppsRequest {}
+
+message AppsResponse {
+  repeated string app_names = 1;
+}
+
 service VersionsService {
   rpc Versions(VersionsRequest) returns (stream VersionsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  rpc Apps(AppsRequest) returns (AppsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
 }

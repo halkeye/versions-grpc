@@ -20,6 +20,7 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	VersionsService_Versions_FullMethodName = "/versions.v1.VersionsService/Versions"
+	VersionsService_Apps_FullMethodName     = "/versions.v1.VersionsService/Apps"
 )
 
 // VersionsServiceClient is the client API for VersionsService service.
@@ -27,6 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type VersionsServiceClient interface {
 	Versions(ctx context.Context, in *VersionsRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[VersionsResponse], error)
+	Apps(ctx context.Context, in *AppsRequest, opts ...grpc.CallOption) (*AppsResponse, error)
 }
 
 type versionsServiceClient struct {
@@ -56,11 +58,22 @@ func (c *versionsServiceClient) Versions(ctx context.Context, in *VersionsReques
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type VersionsService_VersionsClient = grpc.ServerStreamingClient[VersionsResponse]
 
+func (c *versionsServiceClient) Apps(ctx context.Context, in *AppsRequest, opts ...grpc.CallOption) (*AppsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AppsResponse)
+	err := c.cc.Invoke(ctx, VersionsService_Apps_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // VersionsServiceServer is the server API for VersionsService service.
 // All implementations must embed UnimplementedVersionsServiceServer
 // for forward compatibility.
 type VersionsServiceServer interface {
 	Versions(*VersionsRequest, grpc.ServerStreamingServer[VersionsResponse]) error
+	Apps(context.Context, *AppsRequest) (*AppsResponse, error)
 	mustEmbedUnimplementedVersionsServiceServer()
 }
 
@@ -73,6 +86,9 @@ type UnimplementedVersionsServiceServer struct{}
 
 func (UnimplementedVersionsServiceServer) Versions(*VersionsRequest, grpc.ServerStreamingServer[VersionsResponse]) error {
 	return status.Error(codes.Unimplemented, "method Versions not implemented")
+}
+func (UnimplementedVersionsServiceServer) Apps(context.Context, *AppsRequest) (*AppsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method Apps not implemented")
 }
 func (UnimplementedVersionsServiceServer) mustEmbedUnimplementedVersionsServiceServer() {}
 func (UnimplementedVersionsServiceServer) testEmbeddedByValue()                         {}
@@ -106,13 +122,36 @@ func _VersionsService_Versions_Handler(srv interface{}, stream grpc.ServerStream
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type VersionsService_VersionsServer = grpc.ServerStreamingServer[VersionsResponse]
 
+func _VersionsService_Apps_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AppsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VersionsServiceServer).Apps(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VersionsService_Apps_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VersionsServiceServer).Apps(ctx, req.(*AppsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // VersionsService_ServiceDesc is the grpc.ServiceDesc for VersionsService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var VersionsService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "versions.v1.VersionsService",
 	HandlerType: (*VersionsServiceServer)(nil),
-	Methods:     []grpc.MethodDesc{},
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "Apps",
+			Handler:    _VersionsService_Apps_Handler,
+		},
+	},
 	Streams: []grpc.StreamDesc{
 		{
 			StreamName:    "Versions",

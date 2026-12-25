@@ -135,6 +135,86 @@ func (x *VersionsResponse) GetBuildTime() *timestamppb.Timestamp {
 	return nil
 }
 
+type AppsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AppsRequest) Reset() {
+	*x = AppsRequest{}
+	mi := &file_versions_v1_versions_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AppsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AppsRequest) ProtoMessage() {}
+
+func (x *AppsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_versions_v1_versions_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AppsRequest.ProtoReflect.Descriptor instead.
+func (*AppsRequest) Descriptor() ([]byte, []int) {
+	return file_versions_v1_versions_proto_rawDescGZIP(), []int{2}
+}
+
+type AppsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AppNames      []string               `protobuf:"bytes,1,rep,name=app_names,json=appNames,proto3" json:"app_names,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AppsResponse) Reset() {
+	*x = AppsResponse{}
+	mi := &file_versions_v1_versions_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AppsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AppsResponse) ProtoMessage() {}
+
+func (x *AppsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_versions_v1_versions_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AppsResponse.ProtoReflect.Descriptor instead.
+func (*AppsResponse) Descriptor() ([]byte, []int) {
+	return file_versions_v1_versions_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *AppsResponse) GetAppNames() []string {
+	if x != nil {
+		return x.AppNames
+	}
+	return nil
+}
+
 var File_versions_v1_versions_proto protoreflect.FileDescriptor
 
 const file_versions_v1_versions_proto_rawDesc = "" +
@@ -147,9 +227,13 @@ const file_versions_v1_versions_proto_rawDesc = "" +
 	"\bapp_name\x18\x02 \x01(\tR\aappName\x12\x16\n" +
 	"\x06commit\x18\x03 \x01(\tR\x06commit\x129\n" +
 	"\n" +
-	"build_time\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tbuildTime2a\n" +
+	"build_time\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tbuildTime\"\r\n" +
+	"\vAppsRequest\"+\n" +
+	"\fAppsResponse\x12\x1b\n" +
+	"\tapp_names\x18\x01 \x03(\tR\bappNames2\xa3\x01\n" +
 	"\x0fVersionsService\x12N\n" +
-	"\bVersions\x12\x1c.versions.v1.VersionsRequest\x1a\x1d.versions.v1.VersionsResponse\"\x03\x90\x02\x010\x01B\x91\x01\n" +
+	"\bVersions\x12\x1c.versions.v1.VersionsRequest\x1a\x1d.versions.v1.VersionsResponse\"\x03\x90\x02\x010\x01\x12@\n" +
+	"\x04Apps\x12\x18.versions.v1.AppsRequest\x1a\x19.versions.v1.AppsResponse\"\x03\x90\x02\x01B\x91\x01\n" +
 	"\x0fcom.versions.v1B\rVersionsProtoP\x01Z\"example/gen/versions/v1;versionsv1\xa2\x02\x03VXX\xaa\x02\vVersions.V1\xca\x02\vVersions\\V1\xe2\x02\x17Versions\\V1\\GPBMetadata\xea\x02\fVersions::V1b\x06proto3"
 
 var (
@@ -164,18 +248,22 @@ func file_versions_v1_versions_proto_rawDescGZIP() []byte {
 	return file_versions_v1_versions_proto_rawDescData
 }
 
-var file_versions_v1_versions_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_versions_v1_versions_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_versions_v1_versions_proto_goTypes = []any{
 	(*VersionsRequest)(nil),       // 0: versions.v1.VersionsRequest
 	(*VersionsResponse)(nil),      // 1: versions.v1.VersionsResponse
-	(*timestamppb.Timestamp)(nil), // 2: google.protobuf.Timestamp
+	(*AppsRequest)(nil),           // 2: versions.v1.AppsRequest
+	(*AppsResponse)(nil),          // 3: versions.v1.AppsResponse
+	(*timestamppb.Timestamp)(nil), // 4: google.protobuf.Timestamp
 }
 var file_versions_v1_versions_proto_depIdxs = []int32{
-	2, // 0: versions.v1.VersionsResponse.build_time:type_name -> google.protobuf.Timestamp
+	4, // 0: versions.v1.VersionsResponse.build_time:type_name -> google.protobuf.Timestamp
 	0, // 1: versions.v1.VersionsService.Versions:input_type -> versions.v1.VersionsRequest
-	1, // 2: versions.v1.VersionsService.Versions:output_type -> versions.v1.VersionsResponse
-	2, // [2:3] is the sub-list for method output_type
-	1, // [1:2] is the sub-list for method input_type
+	2, // 2: versions.v1.VersionsService.Apps:input_type -> versions.v1.AppsRequest
+	1, // 3: versions.v1.VersionsService.Versions:output_type -> versions.v1.VersionsResponse
+	3, // 4: versions.v1.VersionsService.Apps:output_type -> versions.v1.AppsResponse
+	3, // [3:5] is the sub-list for method output_type
+	1, // [1:3] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
 	1, // [1:1] is the sub-list for extension extendee
 	0, // [0:1] is the sub-list for field type_name
@@ -192,7 +280,7 @@ func file_versions_v1_versions_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_versions_v1_versions_proto_rawDesc), len(file_versions_v1_versions_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

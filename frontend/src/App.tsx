@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import "./App.css";
 import { Versions } from "@/components/versions";
+import { VersionsService } from "@pbgen/versions/v1/versions_pb";
+import { useClient } from "@/hooks/use-client";
 
 const REPO_URL = "https://github.com/halkeye/versions-grpc";
 
@@ -27,12 +29,27 @@ function App() {
   // A direct link to an app should show it straight away rather than waiting for Start.
   const [started, setStarted] = useState(() => window.location.hash.startsWith("#app-"));
 
+  const versionsClient = useClient(VersionsService);
+  const [apps, setApps] = useState([] as string[]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    versionsClient
+      .apps({}, { signal: controller.signal })
+      .then((resp) => setApps(resp.appNames))
+      .catch((err: unknown) => {
+        if (!controller.signal.aborted) console.error(err);
+      });
+    return () => controller.abort();
+  }, [versionsClient, setApps]);
+
   return (
     <>
       {started ? (
         <main>
-          <Versions appName="connect-go-example" />
-          <Versions appName="connect-go-example-2" />
+          {apps.map((appName) => (
+            <Versions key={appName} appName={appName} />
+          ))}
         </main>
       ) : (
         <main className="start">

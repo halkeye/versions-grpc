@@ -59,6 +59,9 @@ WORKDIR /app
 # Copy binary from builder
 COPY --from=builder /build/connect-go-example /app/connect-go-example
 
+# Copy default config (override by mounting a file and passing -config)
+COPY config.yaml /app/config.yaml
+
 # Copy built frontend assets from node-builder
 COPY --from=node-builder /build/frontend/dist /app/static
 
@@ -72,4 +75,4 @@ USER 1000
 EXPOSE 8080
 
 # Run the application
-CMD ["/app/connect-go-example", "-staticdir", "/app/static"]
+CMD ["/app/connect-go-example", "-staticdir", "/app/static", "-config", "/app/config.yaml"]

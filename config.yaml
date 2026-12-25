@@ -1,0 +1,20 @@
+---
+apps:
+  connect-go-example:
+    demo:
+      count: 10
+  connect-go-example-2:
+    demo:
+      count: 10
+  versions-service:
+    grpc:
+      addresses:
+        - https://lionfish-app-rv7j7.ondigitalocean.app
+  test-version-service:
+    grpc:
+      addresses:
+        - https://test-version-app-wev25.ondigitalocean.app
+  # test-version-http-service:
+  #   http:
+  #     addresses:
+  #       - https://lionfish-app-rv7j7.ondigitalocean.app/api/version

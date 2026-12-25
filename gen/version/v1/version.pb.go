@@ -7,8 +7,10 @@
 package versionv1
 
 import (
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -59,8 +61,8 @@ func (*VersionRequest) Descriptor() ([]byte, []int) {
 
 type VersionResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Commit        string                 `protobuf:"bytes,3,opt,name=commit,proto3" json:"commit,omitempty"`
-	BuildTime     string                 `protobuf:"bytes,4,opt,name=build_time,json=buildTime,proto3" json:"build_time,omitempty"`
+	Commit        string                 `protobuf:"bytes,1,opt,name=commit,proto3" json:"commit,omitempty"`
+	BuildTime     *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=build_time,json=buildTime,proto3" json:"build_time,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -102,11 +104,11 @@ func (x *VersionResponse) GetCommit() string {
 	return ""
 }
 
-func (x *VersionResponse) GetBuildTime() string {
+func (x *VersionResponse) GetBuildTime() *timestamppb.Timestamp {
 	if x != nil {
 		return x.BuildTime
 	}
-	return ""
+	return nil
 }
 
 var File_version_v1_version_proto protoreflect.FileDescriptor
@@ -114,14 +116,15 @@ var File_version_v1_version_proto protoreflect.FileDescriptor
 const file_version_v1_version_proto_rawDesc = "" +
 	"\n" +
 	"\x18version/v1/version.proto\x12\n" +
-	"version.v1\"\x10\n" +
-	"\x0eVersionRequest\"H\n" +
+	"version.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x10\n" +
+	"\x0eVersionRequest\"d\n" +
 	"\x0fVersionResponse\x12\x16\n" +
-	"\x06commit\x18\x03 \x01(\tR\x06commit\x12\x1d\n" +
+	"\x06commit\x18\x01 \x01(\tR\x06commit\x129\n" +
 	"\n" +
-	"build_time\x18\x04 \x01(\tR\tbuildTime2Y\n" +
-	"\x0eVersionService\x12G\n" +
-	"\aVersion\x12\x1a.version.v1.VersionRequest\x1a\x1b.version.v1.VersionResponse\"\x03\x90\x02\x01B\x89\x01\n" +
+	"build_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tbuildTime2i\n" +
+	"\x0eVersionService\x12W\n" +
+	"\aVersion\x12\x1a.version.v1.VersionRequest\x1a\x1b.version.v1.VersionResponse\"\x13\x82\xd3\xe4\x93\x02\n" +
+	"\x12\b/version\x90\x02\x01B\x89\x01\n" +
 	"\x0ecom.version.v1B\fVersionProtoP\x01Z example/gen/version/v1;versionv1\xa2\x02\x03VXX\xaa\x02\n" +
 	"Version.V1\xca\x02\n" +
 	"Version\\V1\xe2\x02\x16Version\\V1\\GPBMetadata\xea\x02\vVersion::V1b\x06proto3"
@@ -140,17 +143,19 @@ func file_version_v1_version_proto_rawDescGZIP() []byte {
 
 var file_version_v1_version_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_version_v1_version_proto_goTypes = []any{
-	(*VersionRequest)(nil),  // 0: version.v1.VersionRequest
-	(*VersionResponse)(nil), // 1: version.v1.VersionResponse
+	(*VersionRequest)(nil),        // 0: version.v1.VersionRequest
+	(*VersionResponse)(nil),       // 1: version.v1.VersionResponse
+	(*timestamppb.Timestamp)(nil), // 2: google.protobuf.Timestamp
 }
 var file_version_v1_version_proto_depIdxs = []int32{
-	0, // 0: version.v1.VersionService.Version:input_type -> version.v1.VersionRequest
-	1, // 1: version.v1.VersionService.Version:output_type -> version.v1.VersionResponse
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	2, // 0: version.v1.VersionResponse.build_time:type_name -> google.protobuf.Timestamp
+	0, // 1: version.v1.VersionService.Version:input_type -> version.v1.VersionRequest
+	1, // 2: version.v1.VersionService.Version:output_type -> version.v1.VersionResponse
+	2, // [2:3] is the sub-list for method output_type
+	1, // [1:2] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_version_v1_version_proto_init() }

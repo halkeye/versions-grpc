@@ -18,7 +18,7 @@ func ChanSend[M proto.Message](ctx context.Context, streamSender sender[M]) (fun
 
 	go func() {
 		for msg := range sendCh {
-			slogctx.Info(ctx, "sending", "msg", msg)
+			slogctx.Debug(ctx, "sending", "msg", msg)
 			if err := streamSender.Send(msg); err != nil {
 				select {
 				case errCh <- err:

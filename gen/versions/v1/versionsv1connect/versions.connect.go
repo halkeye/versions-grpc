@@ -26,6 +26,8 @@ const (
 const (
 	// VersionsServiceVersionsProcedure is the procedure name of the VersionsService's Versions RPC.
 	VersionsServiceVersionsProcedure = "/versions.v1.VersionsService/Versions"
+	// VersionsServiceAppsProcedure is the procedure name of the VersionsService's Apps RPC.
+	VersionsServiceAppsProcedure = "/versions.v1.VersionsService/Apps"
 )
 
 var (
@@ -37,11 +39,20 @@ var (
 			IdempotencyLevel: connect.IdempotencyNoSideEffects,
 		}
 	})
+	versionsServiceAppsSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType:       connect.StreamTypeUnary,
+			Schema:           v1.File_versions_v1_versions_proto.Services().ByName("VersionsService").Methods().ByName("Apps"),
+			Procedure:        VersionsServiceAppsProcedure,
+			IdempotencyLevel: connect.IdempotencyNoSideEffects,
+		}
+	})
 )
 
 // VersionsServiceClient is a client for the versions.v1.VersionsService service.
 type VersionsServiceClient interface {
 	Versions(context.Context, *v1.VersionsRequest) (VersionsServiceVersionsClientStream, error)
+	Apps(context.Context, *v1.AppsRequest) (*v1.AppsResponse, error)
 }
 
 // NewVersionsServiceClient constructs a client for the versions.v1.VersionsService service.
@@ -73,6 +84,7 @@ func (s VersionsServiceVersionsClientStream) Close() error {
 // VersionsServiceHandler is an implementation of the versions.v1.VersionsService service.
 type VersionsServiceHandler interface {
 	Versions(context.Context, *v1.VersionsRequest, VersionsServiceVersionsServerStream) error
+	Apps(context.Context, *v1.AppsRequest) (*v1.AppsResponse, error)
 }
 
 // RegisterVersionsServiceHandler registers svc as the versions.v1.VersionsService implementation on
@@ -81,6 +93,7 @@ func RegisterVersionsServiceHandler(server *connect.Server, svc VersionsServiceH
 	adapter := versionsServiceHandler{svc: svc}
 	server.Register(
 		connect.Method{Spec: versionsServiceVersionsSpec(), Handler: adapter.versions},
+		connect.Method{Spec: versionsServiceAppsSpec(), Handler: adapter.apps},
 	)
 }
 
@@ -106,6 +119,10 @@ func (UnimplementedVersionsServiceHandler) Versions(context.Context, *v1.Version
 	return connect.NewError(connect.CodeUnimplemented, "versions.v1.VersionsService.Versions is not implemented")
 }
 
+func (UnimplementedVersionsServiceHandler) Apps(context.Context, *v1.AppsRequest) (*v1.AppsResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "versions.v1.VersionsService.Apps is not implemented")
+}
+
 type versionsServiceClient struct {
 	client *connect.Client
 }
@@ -118,6 +135,14 @@ func (c *versionsServiceClient) Versions(ctx context.Context, req *v1.VersionsRe
 	return VersionsServiceVersionsClientStream{stream: stream}, nil
 }
 
+func (c *versionsServiceClient) Apps(ctx context.Context, req *v1.AppsRequest) (*v1.AppsResponse, error) {
+	var res v1.AppsResponse
+	if err := c.client.CallUnary(ctx, versionsServiceAppsSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
 type versionsServiceHandler struct{ svc VersionsServiceHandler }
 
 func (h versionsServiceHandler) versions(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
@@ -126,4 +151,16 @@ func (h versionsServiceHandler) versions(ctx context.Context, _ connect.Spec, st
 		return err
 	}
 	return h.svc.Versions(ctx, &req, VersionsServiceVersionsServerStream{stream: stream})
+}
+
+func (h versionsServiceHandler) apps(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.AppsRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.Apps(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
 }

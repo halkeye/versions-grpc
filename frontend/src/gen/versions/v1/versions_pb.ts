@@ -13,7 +13,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file versions/v1/versions.proto.
  */
 export const file_versions_v1_versions: GenFile = /*@__PURE__*/
-  fileDesc("Chp2ZXJzaW9ucy92MS92ZXJzaW9ucy5wcm90bxILdmVyc2lvbnMudjEiMQoPVmVyc2lvbnNSZXF1ZXN0Eh4KCGFwcF9uYW1lGAEgASgJQgy6SAnIAQFyBBABGDIidgoQVmVyc2lvbnNSZXNwb25zZRIQCghob3N0bmFtZRgBIAEoCRIQCghhcHBfbmFtZRgCIAEoCRIOCgZjb21taXQYAyABKAkSLgoKYnVpbGRfdGltZRgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAyYQoPVmVyc2lvbnNTZXJ2aWNlEk4KCFZlcnNpb25zEhwudmVyc2lvbnMudjEuVmVyc2lvbnNSZXF1ZXN0Gh0udmVyc2lvbnMudjEuVmVyc2lvbnNSZXNwb25zZSIDkAIBMAFCkQEKD2NvbS52ZXJzaW9ucy52MUINVmVyc2lvbnNQcm90b1ABWiJleGFtcGxlL2dlbi92ZXJzaW9ucy92MTt2ZXJzaW9uc3YxogIDVlhYqgILVmVyc2lvbnMuVjHKAgtWZXJzaW9uc1xWMeICF1ZlcnNpb25zXFYxXEdQQk1ldGFkYXRh6gIMVmVyc2lvbnM6OlYxYgZwcm90bzM", [file_buf_validate_validate, file_google_protobuf_timestamp]);
+  fileDesc("Chp2ZXJzaW9ucy92MS92ZXJzaW9ucy5wcm90bxILdmVyc2lvbnMudjEiMQoPVmVyc2lvbnNSZXF1ZXN0Eh4KCGFwcF9uYW1lGAEgASgJQgy6SAnIAQFyBBABGDIidgoQVmVyc2lvbnNSZXNwb25zZRIQCghob3N0bmFtZRgBIAEoCRIQCghhcHBfbmFtZRgCIAEoCRIOCgZjb21taXQYAyABKAkSLgoKYnVpbGRfdGltZRgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiDQoLQXBwc1JlcXVlc3QiIQoMQXBwc1Jlc3BvbnNlEhEKCWFwcF9uYW1lcxgBIAMoCTKjAQoPVmVyc2lvbnNTZXJ2aWNlEk4KCFZlcnNpb25zEhwudmVyc2lvbnMudjEuVmVyc2lvbnNSZXF1ZXN0Gh0udmVyc2lvbnMudjEuVmVyc2lvbnNSZXNwb25zZSIDkAIBMAESQAoEQXBwcxIYLnZlcnNpb25zLnYxLkFwcHNSZXF1ZXN0GhkudmVyc2lvbnMudjEuQXBwc1Jlc3BvbnNlIgOQAgFCkQEKD2NvbS52ZXJzaW9ucy52MUINVmVyc2lvbnNQcm90b1ABWiJleGFtcGxlL2dlbi92ZXJzaW9ucy92MTt2ZXJzaW9uc3YxogIDVlhYqgILVmVyc2lvbnMuVjHKAgtWZXJzaW9uc1xWMeICF1ZlcnNpb25zXFYxXEdQQk1ldGFkYXRh6gIMVmVyc2lvbnM6OlYxYgZwcm90bzM", [file_buf_validate_validate, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message versions.v1.VersionsRequest
@@ -65,6 +65,36 @@ export const VersionsResponseSchema: GenMessage<VersionsResponse> = /*@__PURE__*
   messageDesc(file_versions_v1_versions, 1);
 
 /**
+ * @generated from message versions.v1.AppsRequest
+ */
+export type AppsRequest = Message<"versions.v1.AppsRequest"> & {
+};
+
+/**
+ * Describes the message versions.v1.AppsRequest.
+ * Use `create(AppsRequestSchema)` to create a new message.
+ */
+export const AppsRequestSchema: GenMessage<AppsRequest> = /*@__PURE__*/
+  messageDesc(file_versions_v1_versions, 2);
+
+/**
+ * @generated from message versions.v1.AppsResponse
+ */
+export type AppsResponse = Message<"versions.v1.AppsResponse"> & {
+  /**
+   * @generated from field: repeated string app_names = 1;
+   */
+  appNames: string[];
+};
+
+/**
+ * Describes the message versions.v1.AppsResponse.
+ * Use `create(AppsResponseSchema)` to create a new message.
+ */
+export const AppsResponseSchema: GenMessage<AppsResponse> = /*@__PURE__*/
+  messageDesc(file_versions_v1_versions, 3);
+
+/**
  * @generated from service versions.v1.VersionsService
  */
 export const VersionsService: GenService<{
@@ -75,6 +105,14 @@ export const VersionsService: GenService<{
     methodKind: "server_streaming";
     input: typeof VersionsRequestSchema;
     output: typeof VersionsResponseSchema;
+  },
+  /**
+   * @generated from rpc versions.v1.VersionsService.Apps
+   */
+  apps: {
+    methodKind: "unary";
+    input: typeof AppsRequestSchema;
+    output: typeof AppsResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_versions_v1_versions, 0);

@@ -4,13 +4,16 @@
 
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
+import { file_google_api_annotations } from "../../google/api/annotations_pb";
+import type { Timestamp } from "@bufbuild/protobuf/wkt";
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file version/v1/version.proto.
  */
 export const file_version_v1_version: GenFile = /*@__PURE__*/
-  fileDesc("Chh2ZXJzaW9uL3YxL3ZlcnNpb24ucHJvdG8SCnZlcnNpb24udjEiEAoOVmVyc2lvblJlcXVlc3QiNQoPVmVyc2lvblJlc3BvbnNlEg4KBmNvbW1pdBgDIAEoCRISCgpidWlsZF90aW1lGAQgASgJMlkKDlZlcnNpb25TZXJ2aWNlEkcKB1ZlcnNpb24SGi52ZXJzaW9uLnYxLlZlcnNpb25SZXF1ZXN0GhsudmVyc2lvbi52MS5WZXJzaW9uUmVzcG9uc2UiA5ACAUKJAQoOY29tLnZlcnNpb24udjFCDFZlcnNpb25Qcm90b1ABWiBleGFtcGxlL2dlbi92ZXJzaW9uL3YxO3ZlcnNpb252MaICA1ZYWKoCClZlcnNpb24uVjHKAgpWZXJzaW9uXFYx4gIWVmVyc2lvblxWMVxHUEJNZXRhZGF0YeoCC1ZlcnNpb246OlYxYgZwcm90bzM");
+  fileDesc("Chh2ZXJzaW9uL3YxL3ZlcnNpb24ucHJvdG8SCnZlcnNpb24udjEiEAoOVmVyc2lvblJlcXVlc3QiUQoPVmVyc2lvblJlc3BvbnNlEg4KBmNvbW1pdBgBIAEoCRIuCgpidWlsZF90aW1lGAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcDJpCg5WZXJzaW9uU2VydmljZRJXCgdWZXJzaW9uEhoudmVyc2lvbi52MS5WZXJzaW9uUmVxdWVzdBobLnZlcnNpb24udjEuVmVyc2lvblJlc3BvbnNlIhOQAgGC0+STAgoSCC92ZXJzaW9uQokBCg5jb20udmVyc2lvbi52MUIMVmVyc2lvblByb3RvUAFaIGV4YW1wbGUvZ2VuL3ZlcnNpb24vdjE7dmVyc2lvbnYxogIDVlhYqgIKVmVyc2lvbi5WMcoCClZlcnNpb25cVjHiAhZWZXJzaW9uXFYxXEdQQk1ldGFkYXRh6gILVmVyc2lvbjo6VjFiBnByb3RvMw", [file_google_api_annotations, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message version.v1.VersionRequest
@@ -30,14 +33,14 @@ export const VersionRequestSchema: GenMessage<VersionRequest> = /*@__PURE__*/
  */
 export type VersionResponse = Message<"version.v1.VersionResponse"> & {
   /**
-   * @generated from field: string commit = 3;
+   * @generated from field: string commit = 1;
    */
   commit: string;
 
   /**
-   * @generated from field: string build_time = 4;
+   * @generated from field: google.protobuf.Timestamp build_time = 2;
    */
-  buildTime: string;
+  buildTime?: Timestamp | undefined;
 };
 
 /**
