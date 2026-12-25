@@ -35,8 +35,9 @@ COPY . .
 # Build the application
 # CGO_ENABLED=0 for static binary
 # -ldflags="-w -s" to strip debug info and reduce binary size
+# -X ...BuildTime stamps the build date (preferred over vcs.time, which builds without .git lack)
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build \
-  -ldflags="-w -s" \
+  -ldflags="-w -s -X example/pkg/server.BuildTime=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
   -o /build/connect-go-example \
   ./cmd/server/
 

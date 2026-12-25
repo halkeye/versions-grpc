@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"math/rand"
 	"net/http"
+	"os"
 	"runtime/debug"
 	"sync"
 	"time"
@@ -23,6 +24,10 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
+// BuildTime is when the binary was built, in RFC 3339 format. It is set at build time with
+// -ldflags "-X example/pkg/server.BuildTime=..." and takes priority over the vcs commit time.
+var BuildTime string
+
 type VersionsServer struct {
 	// Config is the loaded server configuration, including which apps exist.
 	Config *config.Config
@@ -39,22 +44,40 @@ func (s *VersionsServer) Version(ctx context.Context, _ *versionv1.VersionReques
 
 	res := &versionv1.VersionResponse{}
 
+	// Prefer the build time stamped in with -ldflags; it is when the binary was actually built.
+	if BuildTime != "" {
+		buildTime, err := time.Parse(time.RFC3339, BuildTime)
+		if err != nil {
+			slogctx.Error(ctx, "Error parsing BuildTime", "buildTime", BuildTime, "err", err)
+		} else {
+			res.BuildTime = timestamppb.New(buildTime)
+		}
+	}
+
 	for _, setting := range info.Settings {
 		if setting.Key == "vcs.revision" {
 			res.Commit = setting.Value
 		}
-		if setting.Key == "vcs.time" {
-			buildTime, err := time.Parse(setting.Value, time.RFC3339)
+		// vcs.time is the commit time, only used when no build time was stamped in.
+		if setting.Key == "vcs.time" && res.BuildTime == nil {
+			buildTime, err := time.Parse(time.RFC3339, setting.Value)
 			if err != nil {
-				slogctx.Error(ctx, "Error contacting server", "buildTime", setting.Value, "err", err)
+				slogctx.Error(ctx, "Error parsing vcs.time", "buildTime", setting.Value, "err", err)
 				continue
 			}
 			res.BuildTime = timestamppb.New(buildTime)
 		}
 	}
 
+	// Builds without a .git directory (such as App Platform Dockerfile builds) have no vcs info,
+	// so fall back to the commit the platform provides at runtime.
+	if res.Commit == "" {
+		res.Commit = os.Getenv("COMMIT_HASH")
+	}
+
 	return res, nil
 }
+
 func (s *VersionsServer) Apps(_ context.Context, _ *versionsv1.AppsRequest) (*versionsv1.AppsResponse, error) {
 	res := &versionsv1.AppsResponse{}
 	res.AppNames = s.Config.AppNames()
