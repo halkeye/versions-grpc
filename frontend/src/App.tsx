@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 import { Versions } from "@/components/versions";
 import { VersionsService } from "@pbgen/versions/v1/versions_pb";
